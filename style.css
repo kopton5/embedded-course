@@ -1,0 +1,101 @@
+body{font-family:"Microsoft YaHei",sans-serif;margin:0;background:#f5f7fa;color:#222;line-height:1.7}
+header{background:#1F4E79;color:#fff;padding:10px 20px}.brand{font-size:18px;font-weight:bold;margin-bottom:6px}
+nav a{color:#dce8f5;text-decoration:none;margin-right:12px;font-size:14px;display:inline-block;margin-bottom:4px}
+nav a.on,nav a:hover{color:#fff;text-decoration:underline}
+.banner{background:#fff4d6;color:#7a5a00;padding:8px 20px;font-size:14px;border-bottom:1px solid #f0d98a}
+main{max-width:1000px;margin:20px auto;background:#fff;padding:24px 32px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{color:#1F4E79;font-size:24px}h2{color:#1F4E79;border-bottom:2px solid #e5edf6;padding-bottom:4px;margin-top:28px}
+h4{margin:10px 0 4px;color:#444}
+details.kp{border:1px solid #dde6f0;border-radius:6px;padding:8px 12px;margin:10px 0;background:#fbfdff}
+details.kp summary{cursor:pointer}.meta{color:#667;font-size:13px}
+.chk{background:#fde2c4;color:#8a4b00;font-size:12px;padding:1px 6px;border-radius:4px}
+.warn{background:#fde2c4;padding:8px 12px;border-radius:6px}.ans{color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:block;border:1px solid #dde6f0;border-radius:8px;padding:12px;text-decoration:none;color:#222;background:#fafcff}
+.card b{display:block;color:#1F4E79;margin-bottom:4px}.card span{font-size:13px;color:#556}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+th,td{border:1px solid #ccd6e0;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef4fa}
+footer{text-align:center;color:#778;font-size:12px;padding:20px}
+/* ---- 仿真实验室 ---- */
+.sim{border:1px solid #dde6f0;border-radius:8px;padding:12px 18px;margin:20px 0;background:#fbfdff}
+.sim h2{margin-top:6px}
+.ctl{margin:8px 0}.ctl label{display:inline-block;margin:0 16px 8px 0;font-size:14px}
+.ctl input[type=number]{width:84px;padding:3px}.ctl select{padding:3px}
+canvas{max-width:100%;height:auto;background:#fff;border:1px solid #e1e8f0;border-radius:6px;display:block;margin:8px 0}
+.out{background:#f2f7fc;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:14px;line-height:1.8}
+.obs{background:#fff9e6;padding:8px 12px;border-radius:6px;font-size:14px}
+.led{display:inline-block;width:30px;height:30px;border-radius:50%;background:#ddd;margin:4px;border:2px solid #bbb}
+.led.on{background:#ff3b30;border-color:#c00;box-shadow:0 0 14px #ff3b30}
+button.b{padding:5px 16px;border:1px solid #1F4E79;background:#1F4E79;color:#fff;border-radius:6px;cursor:pointer;font-size:14px}
+button.b:hover{background:#2b6aa8}
+.bad{color:#c0392b;font-weight:bold}.good{color:#1e8449;font-weight:bold}
+.toc a{display:inline-block;margin:2px 10px 2px 0}
+
+/* ===== 分类下拉导航 ===== */
+header{position:relative;z-index:50}
+.mainnav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin-top:2px}
+.mainnav .dd{position:relative}
+.mainnav .nvt{display:inline-block;color:#e6eef8;text-decoration:none;font-size:14px;padding:6px 14px;border-radius:6px;cursor:pointer;margin:0;outline:none}
+.mainnav .dd:hover>.nvt,.mainnav .dd:focus-within>.nvt{background:rgba(255,255,255,.16);color:#fff}
+.mainnav .nvt.on{background:rgba(255,255,255,.22);color:#fff;font-weight:bold;text-decoration:none}
+.mainnav .menu{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;border:1px solid #cfd9e4;border-radius:8px;box-shadow:0 8px 24px rgba(20,40,70,.22);padding:8px 6px;z-index:100;max-height:78vh;overflow:auto}
+.mainnav .dd.r .menu{left:auto;right:0}
+.mainnav .dd:hover>.menu,.mainnav .dd:focus-within>.menu{display:block}
+.mainnav .menu.wide{min-width:340px}
+.mainnav .menu a{display:block;color:#1d3a5c;text-decoration:none;font-size:13px;padding:5px 12px;border-radius:5px;margin:0;white-space:nowrap}
+.mainnav .menu a:hover{background:#eaf2fb;color:#0b4a8a;text-decoration:none}
+.mainnav .menu a.on{background:#dcebfa;color:#0b4a8a;font-weight:bold}
+.mainnav .menu .mh{font-size:11px;color:#8a97a6;padding:8px 12px 3px;letter-spacing:1px}
+.mainnav .menu .mh:first-child{padding-top:2px}
+@media(max-width:760px){.mainnav .menu{position:static;box-shadow:none;border:none;max-height:none;padding:0 0 4px 10px;background:rgba(255,255,255,.95)}.mainnav .dd{width:100%}}
+
+/* ===== 移动端自适应 ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+img,canvas,svg,video{max-width:100%;height:auto}
+table{display:block;overflow-x:auto;max-width:100%}
+pre,.code,.log,.term{max-width:100%;overflow-x:auto}
+@media (max-width:900px){
+ header{padding:8px 12px}
+ header .brand{font-size:16px;line-height:1.4}
+ .mainnav{width:100%}
+ .mainnav .nvt{padding:6px 10px;font-size:14px}
+ .mainnav .menu{max-width:calc(100vw - 24px)}
+ main{margin:12px 8px!important;padding:16px 14px!important;border-radius:6px}
+ main.wbmain{padding:10px!important}
+ h1{font-size:21px}h2{font-size:18px}
+ .banner{font-size:12px;padding:6px 12px}
+ .wb-head{padding:10px 12px;gap:8px}
+ .wb-head h1{font-size:16px;width:100%}
+ .wb-head .sp{display:none}
+ .wb-head .dl{width:100%;text-align:center}
+ .chip{font-size:11px}
+ .steps{gap:6px}
+ .step{min-width:100%;flex:1 1 100%;font-size:12px}
+ .wb-grid,.wb-bottom,.wb-right,.wb-center{grid-template-columns:1fr!important;display:flex;flex-direction:column}
+ .wb-grid{gap:10px}
+ .cfg-scroll{max-height:none!important}
+ .ctl label{display:block;margin:0 0 6px}
+ .scopebar{gap:4px}
+ .scopebar .slbl{margin-left:0}
+ .scopebar input[type=range]{min-width:100%;order:9}
+ .sbtn{padding:6px 10px;font-size:13px}
+ .ab,.task button{padding:8px 12px;font-size:14px}
+ .hub{grid-template-columns:1fr!important}
+ .grid{grid-template-columns:1fr!important}
+ .card,.hubcard{padding:12px}
+ details.kp summary{font-size:15px}
+ .watch td,.watch th{padding:6px 6px}
+ .code{height:auto!important;max-height:240px}
+ .log{height:auto!important;max-height:220px}
+ .fine{font-size:12px}
+ footer{font-size:11px;padding:14px 8px}
+}
+@media (max-width:480px){
+ .mainnav{display:flex;flex-wrap:wrap}
+ .mainnav .dd{flex:1 1 auto}
+ .mainnav .nvt{display:block;text-align:left}
+ .mainnav .dd.r .menu{right:auto;left:0}
+ main{margin:8px 4px!important;padding:12px 10px!important}
+ .mainnav .menu.wide{min-width:0;width:calc(100vw - 16px)}
+}

@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第2章 ARM 架构 | 嵌入式系统应用·中外资源共享平台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body><header><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><nav><div class="mainnav"><div class="dd"><a class="nvt" href="index.html">首页</a></div><div class="dd"><span class="nvt on" tabindex="0">课程学习 ▾</span><div class="menu wide"><div class="mh">概况</div><a href="course.html">课程概况</a><div class="mh">章节</div><a href="ch01.html">第1章 STM32 嵌入式系统逻辑</a><a href="ch02.html" class="on">第2章 ARM 架构</a><a href="ch03.html">第3章 STM32 微控制器与时钟树</a><a href="ch04.html">第4章 内部中断</a><a href="ch05.html">第5章 GPIO</a><a href="ch06.html">第6章 EXTI 外部中断</a><a href="ch07.html">第7章 串口通信</a><a href="ch08.html">第8章 定时器</a><a href="ch09.html">第9章 DMA</a><a href="ch10.html">第10章 I2C</a><a href="ch11.html">第11章 SPI</a><div class="mh">专题</div><a href="adc.html">ADC 与 DAC</a><a href="lcd.html">LCD 显示</a></div></div><div class="dd"><a class="nvt" href="sim_hub.html">虚拟仿真 ▾</a><div class="menu wide"><a href="sim_hub.html">全部仿真总览</a><div class="mh">GPIO 与中断</div><a href="sim_led.html">流水灯(GPIO 输出)</a><a href="sim_gpioin.html">GPIO 输入电平</a><a href="sim_btn.html">按键、外部中断与消抖</a><a href="sim_nvic.html">中断优先级与抢占</a><div class="mh">定时与时钟</div><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_tim.html">定时器计数模式</a><a href="sim_clock.html">时钟树配置</a><div class="mh">通信与采样</div><a href="sim_uart.html">串口通信</a><a href="sim_dma.html">串口发送与 DMA</a><a href="sim_i2c.html">I2C 与 EEPROM</a><a href="sim_spi.html">SPI 读写 Flash</a><a href="sim_adc.html">ADC 采样与串扰</a><div class="mh">其他</div><a href="sim.html">原理演示(12 个小演示)</a></div></div><div class="dd"><span class="nvt" tabindex="0">实验与 AI ▾</span><div class="menu"><a href="experiments.html">上机实验(含拓展实验)</a><a href="ai.html">AI 辅助实验方法</a></div></div><div class="dd r"><span class="nvt" tabindex="0">资源与共享 ▾</span><div class="menu"><a href="hub.html">资源共享平台(直达)</a><a href="resources.html">中外资源对照</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制详解</a></div></div><div class="dd r"><span class="nvt" tabindex="0">课程建设 ▾</span><div class="menu"><a href="graph.html">知识图谱与能力图谱</a><a href="moral.html">课程思政</a><a href="ability.html">能力框架</a></div></div><div class="dd"><a class="nvt" href="search.html">搜索</a></div><div class="dd r"><span class="nvt" tabindex="0">关于本站 ▾</span><div class="menu"><a href="pending.html">待建设内容</a><a href="platform.html">平台说明与审核清单</a></div></div></div></nav></header><section class="phero"><div class="pin"><nav class="crumb"><a href="index.html">首页</a><i>/</i><span>课程学习</span></nav><h1>第2章 · ARM 架构</h1><p class="lead">本章帮助学生理解 STM32 的内核来自哪里、为什么编程时要关心寄存器和指令集。学完本章,学生应能说出 ARM 的产品系列、Cortex-M 内核的基本结构,并能看懂汇编与 C 的对应关系。</p><div class="ptags"><span class="ptag">3 个知识点</span></div></div></section><div class="docwrap"><main class="doc">
+<h2>知识点</h2>
+<details class="kp"><summary><b>ARM 体系与 Cortex-M 系列</b></summary>
+<h4>核心讲解</h4>
+<ul>
+<li>ARM 按应用划分为 A(应用处理器,如手机)、R(实时,如汽车控制)、M(微控制器)三大系列。</li>
+<li>STM32 使用的是 M 系列中的 Cortex-M 内核,例如 STM32F429 使用带 FPU 的 Cortex-M4,(F103 等入门型号使用 Cortex-M3。)</li>
+<li>两者都基于 ARMv7-M 架构。M4 在 M3 基础上增加了 DSP 指令和可选的浮点单元(FPU),这一点决定了不同系列的编程能力差异。</li></ul>
+<h4>常见错误与排查</h4>
+<ul><li>错误:把芯片系列和内核混为一谈。排查:先查芯片手册中的内核型号,再选用对应的编译选项。</li></ul>
+<h4>英文资料导读</h4>
+<ul><li>PM0214(STM32 Cortex-M4 编程手册):找到内核型号与架构说明的章节。</li></ul>
+<h4>小测验与解析</h4>
+<ol>
+<li>STM32F429 使用哪款 Cortex 内核?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:Cortex-M4(带 FPU)。</span></details></li>
+<li>相比 M3,M4 新增了什么?(F429 属于 M4)<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:DSP 指令,以及可选的浮点单元(FPU)。</span></details></li></ol>
+</details>
+<details class="kp"><summary><b>寄存器组与工作模式</b></summary>
+<h4>核心讲解</h4>
+<ul>
+<li>通用寄存器 R0–R12 用于数据运算;R13 是堆栈指针 SP;R14 是链接寄存器 LR,保存函数返回地址;R15 是程序计数器 PC。</li>
+<li>程序状态寄存器 xPSR 保存标志位(如零标志、进位标志)和当前执行状态。</li>
+<li>Cortex-M 有两种工作状态:线程模式(运行主程序)与处理模式(执行中断服务函数)。</li></ul>
+<h4>常见错误与排查</h4>
+<ul><li>错误:在中断服务函数中调用了会阻塞的函数,导致系统响应变慢。排查:缩短中断服务函数,耗时处理放回主程序。</li></ul>
+<h4>英文资料导读</h4>
+<ul><li>PM0214:找到寄存器组和处理器模式的说明,写出 LR 在函数调用中的作用。</li></ul>
+<h4>小测验与解析</h4>
+<ol>
+<li>函数返回地址通常保存在哪个寄存器中?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:LR(R14)。</span></details></li>
+<li>中断服务函数运行时,处理器处于哪种模式?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:处理模式(Handler mode)。</span></details></li></ol>
+</details>
+<details class="kp"><summary><b>Thumb-2 指令集与 C 语言的对应</b></summary>
+<h4>核心讲解</h4>
+<ul>
+<li>Cortex-M 只支持 Thumb-2 指令集,它混合使用 16 位与 32 位指令,兼顾代码密度与性能。</li>
+<li>C 语言编译后,变量放在寄存器或内存中,函数调用通过 LR 返回。读懂反汇编有助于排查"看似正确却不运行"的问题。</li></ul>
+<h4>常见错误与排查</h4>
+<ul><li>错误:在 C 代码中修改了被编译器优化掉的变量,导致调试时现象不一致。排查:对需要被中断修改的变量加 volatile 修饰。</li></ul>
+<h4>英文资料导读</h4>
+<ul><li>PM0214 中关于 Thumb-2 指令集的章节:找出 16 位与 32 位指令的区别。</li></ul>
+<h4>小测验与解析</h4>
+<ol>
+<li>Cortex-M 使用的是哪种指令集?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:Thumb-2。</span></details></li>
+<li>为什么中断共享的变量要加 volatile?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:防止编译器把变量优化到寄存器中,使主程序读到旧值。</span></details></li></ol>
+</details>
+<h2>课堂讨论</h2>
+<p>为什么同样是 STM32,不同系列的代码移植时会遇到问题?请从内核、外设和库三个角度说明。</p>
+<h2>资源</h2>
+<ul><li>PM0214 STM32 Cortex-M4 编程手册(ST 官网搜索"PM0214",以搜索结果地址为准)。</li>
+<li>ARM 官方 Cortex-M 介绍页(待教师核实地址)。</li></ul>
+<nav class="pnext"><a class="pv" href="ch01.html"><small>上一章</small>第1章 STM32 嵌入式系统逻辑</a><a class="nx" href="ch03.html"><small>下一章</small>第3章 STM32 微控制器与时钟树</a></nav></main><aside class="toc" id="toc"></aside></div><footer class="sitefoot"><div class="fwrap"><div class="fcol fabout"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><p>徐州工程学院 · 电气工程及其自动化专业<br>《嵌入式系统应用》课程(3019P1104)资源共享平台。英文手册只提供官方入口与中文导读,不转载原文。</p></div><div class="fcol"><h5>课程学习</h5><a href="course.html">课程概况</a><a href="ch01.html">第1章 起步</a><a href="ch05.html">第5章 GPIO</a><a href="ch08.html">第8章 定时器</a><a href="graph.html">知识图谱</a></div><div class="fcol"><h5>虚拟仿真</h5><a href="sim_hub.html">仿真总览</a><a href="sim_led.html">流水灯</a><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_uart.html">串口通信</a><a href="sim_clock.html">时钟树</a></div><div class="fcol"><h5>资源与共享</h5><a href="resources.html">中外资源</a><a href="experiments.html">上机实验</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制</a><a href="search.html">站内搜索</a></div></div><div class="fbar"><span>仅供课程教学与研究使用</span><span>STM32F429 · HAL 库 · STM32CubeF4</span></div></footer><script src="assistant.js"></script>
+<script src="site.js"></script></body></html>

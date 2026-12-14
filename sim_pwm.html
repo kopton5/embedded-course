@@ -1,0 +1,355 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>虚拟仿真:PWM 呼吸灯 | 嵌入式系统应用·中外资源共享平台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body><header><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><nav><div class="mainnav"><div class="dd"><a class="nvt" href="index.html">首页</a></div><div class="dd"><span class="nvt" tabindex="0">课程学习 ▾</span><div class="menu wide"><div class="mh">概况</div><a href="course.html">课程概况</a><div class="mh">章节</div><a href="ch01.html">第1章 STM32 嵌入式系统逻辑</a><a href="ch02.html">第2章 ARM 架构</a><a href="ch03.html">第3章 STM32 微控制器与时钟树</a><a href="ch04.html">第4章 内部中断</a><a href="ch05.html">第5章 GPIO</a><a href="ch06.html">第6章 EXTI 外部中断</a><a href="ch07.html">第7章 串口通信</a><a href="ch08.html">第8章 定时器</a><a href="ch09.html">第9章 DMA</a><a href="ch10.html">第10章 I2C</a><a href="ch11.html">第11章 SPI</a><div class="mh">专题</div><a href="adc.html">ADC 与 DAC</a><a href="lcd.html">LCD 显示</a></div></div><div class="dd"><a class="nvt on" href="sim_hub.html">虚拟仿真 ▾</a><div class="menu wide"><a href="sim_hub.html">全部仿真总览</a><div class="mh">GPIO 与中断</div><a href="sim_led.html">流水灯(GPIO 输出)</a><a href="sim_gpioin.html">GPIO 输入电平</a><a href="sim_btn.html">按键、外部中断与消抖</a><a href="sim_nvic.html">中断优先级与抢占</a><div class="mh">定时与时钟</div><a href="sim_pwm.html" class="on">PWM 呼吸灯</a><a href="sim_tim.html">定时器计数模式</a><a href="sim_clock.html">时钟树配置</a><div class="mh">通信与采样</div><a href="sim_uart.html">串口通信</a><a href="sim_dma.html">串口发送与 DMA</a><a href="sim_i2c.html">I2C 与 EEPROM</a><a href="sim_spi.html">SPI 读写 Flash</a><a href="sim_adc.html">ADC 采样与串扰</a><div class="mh">其他</div><a href="sim.html">原理演示(12 个小演示)</a></div></div><div class="dd"><span class="nvt" tabindex="0">实验与 AI ▾</span><div class="menu"><a href="experiments.html">上机实验(含拓展实验)</a><a href="ai.html">AI 辅助实验方法</a></div></div><div class="dd r"><span class="nvt" tabindex="0">资源与共享 ▾</span><div class="menu"><a href="hub.html">资源共享平台(直达)</a><a href="resources.html">中外资源对照</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制详解</a></div></div><div class="dd r"><span class="nvt" tabindex="0">课程建设 ▾</span><div class="menu"><a href="graph.html">知识图谱与能力图谱</a><a href="moral.html">课程思政</a><a href="ability.html">能力框架</a></div></div><div class="dd"><a class="nvt" href="search.html">搜索</a></div><div class="dd r"><span class="nvt" tabindex="0">关于本站 ▾</span><div class="menu"><a href="pending.html">待建设内容</a><a href="platform.html">平台说明与审核清单</a></div></div></div></nav></header><main class="wbmain"><style>
+main.wbmain{max-width:1560px!important;padding:14px 18px!important;background:#e9eef4!important}
+.wb-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:linear-gradient(90deg,#173d63,#2d6aa3);color:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.wb-head h1{color:#fff;font-size:19px;margin:0;border:none}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:2px 10px;font-size:12px}
+.wb-head .sp{flex:1}
+.runst{font-size:12px;opacity:.9}
+.badge{font-size:12px;padding:3px 10px;border-radius:12px;background:#f5b041;color:#4a2c00;font-weight:bold}
+.badge.ok{background:#58d68d;color:#0b3d1e}
+.dl{padding:8px 18px;border:1px solid #1a6b2e;background:linear-gradient(#3cb35a,#24813c);color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.dl:hover{filter:brightness(1.08)}.dl:disabled{opacity:.6;cursor:wait}
+.steps{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:#fff;border:1px solid #d4dde7;border-radius:8px;padding:6px 10px;font-size:12px;color:#445}
+.step b{color:#1F4E79;font-size:13px;margin-right:4px}
+.wb-grid{display:grid;grid-template-columns:300px minmax(0,1fr) 280px;gap:12px;margin-top:12px;align-items:start}
+.wb-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.wb-right{display:flex;flex-direction:column;gap:12px}
+.wb-center{display:flex;flex-direction:column;gap:12px}
+@media(max-width:1280px){.wb-grid{grid-template-columns:300px minmax(0,1fr)}.wb-right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:880px){.wb-grid,.wb-bottom,.wb-right{grid-template-columns:1fr}}
+.pane{border:1px solid #c9d3de;border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pane .ttl{background:#f3f6f9;color:#1d3a5c;font-size:13px;font-weight:bold;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dde4ec}
+.pane .ttl .sub{font-weight:normal;color:#667;font-size:12px}
+.mx{font-size:12px;font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+.cfg-scroll{max-height:760px;overflow:auto}
+.mx details{border-bottom:1px solid #e3e9ef}
+.mx summary{background:#eef3f8;padding:6px 10px;font-weight:bold;color:#1d3a5c;cursor:pointer;list-style:none}
+.mx summary::-webkit-details-marker{display:none}
+.mx summary:before{content:'▾ ';color:#7a8ea5}
+.mx details:not([open]) summary:before{content:'▸ '}
+.mx table{width:100%;border-collapse:collapse;margin:0}
+.mx td{border:none;border-bottom:1px solid #f0f3f6;padding:4px 10px;font-size:12px;vertical-align:middle}
+.mx td:first-child{color:#334;width:52%}
+.mx input,.mx select{width:100%;box-sizing:border-box;font-size:12px;padding:2px 4px;border:1px solid #b9c4d0;border-radius:3px;background:#fff}
+.mx .ro{color:#555;background:#f4f6f8}
+.cv{width:100%;height:auto;display:block;border:none;margin:0;border-radius:0}
+.scopebar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#2a2d31;padding:7px 10px}
+.sbtn{background:#44484e;color:#e8e8e8;border:1px solid #5b6066;border-radius:4px;padding:3px 10px;font-size:12px;cursor:pointer}
+.sbtn:hover{background:#565b62}.sbtn.on{background:#c9a227;color:#222;border-color:#e2c04a}
+.slbl{color:#bbb;font-size:12px;margin-left:6px}
+.probe{font-size:12px;padding:1px 4px}
+.watch{font:12px Consolas,monospace;width:100%;border-collapse:collapse;margin:0}
+.watch td,.watch th{border:none;border-bottom:1px solid #eef1f5;padding:5px 10px;text-align:left}
+.watch th{background:#fafbfc;color:#556;font-weight:normal}
+.watch td:nth-child(2){color:#0b5cad;font-weight:bold;text-align:right}
+.task{padding:8px 12px;border-bottom:1px solid #eef1f5;font-size:12px;color:#334}
+.task:last-child{border-bottom:none}
+.task b{color:#1F4E79;display:block;font-size:13px;margin-bottom:2px}
+.task button{margin-top:5px;font-size:12px;padding:2px 10px;border:1px solid #2d6aa3;background:#fff;color:#2d6aa3;border-radius:4px;cursor:pointer}
+.task button:hover{background:#eaf2fb}
+.log{background:#1e1e1e;color:#d4d4d4;font:12px Consolas,monospace;height:210px;overflow:auto;padding:8px 10px;white-space:pre-wrap}
+.log .w{color:#f0c674}.log .g{color:#8be28b}.log .r{color:#ff7b72}
+.code{background:#fbfcfd;font:12px Consolas,monospace;padding:8px 12px;white-space:pre;overflow:auto;height:210px;color:#222}
+.code .k{color:#0033b3}.code .c{color:#8c8c8c}.code .n{color:#1750eb}
+.fine{font-size:12px;color:#667;margin:12px 2px 0;line-height:1.7}
+</style>
+<div class="wb-head">
+ <h1>虚拟仿真 · PWM 呼吸灯</h1>
+ <span class="chip">STM32F429</span><span class="chip">TIM3_CH1</span><span class="chip">LED1 → PA6</span>
+ <span class="sp"></span>
+ <span class="runst" id="run-st">未上电</span>
+ <span class="badge" id="st-badge">未下载</span>
+ <button class="dl" id="btn-dl">⬇ 生成代码并下载</button>
+</div>
+<div class="steps">
+ <div class="step"><b>①</b>在左侧配置定时器参数</div>
+ <div class="step"><b>②</b>点击右上角"生成代码并下载"</div>
+ <div class="step"><b>③</b>观察开发板上 LED1 的亮度</div>
+ <div class="step"><b>④</b>用示波器测量频率与占空比</div>
+</div>
+
+<div class="wb-grid">
+ <div class="pane mx">
+  <div class="ttl"><span>Pinout &amp; Configuration</span><span class="sub">TIM3</span></div>
+  <div class="cfg-scroll">
+  <details open><summary>Clock</summary><table>
+   <tr><td>APB1 Timer clocks</td><td><select id="cfg-clk"><option value="90" selected>90 MHz(APB1=45 MHz,定时器时钟×2)</option><option value="45">45 MHz(APB1 预分频为 1 时)</option><option value="16">16 MHz(HSI 直接作系统时钟)</option></select></td></tr>
+  </table></details>
+  <details open><summary>Mode</summary><table>
+   <tr><td>Clock Source</td><td><input class="ro" value="Internal Clock" readonly></td></tr>
+   <tr><td>Channel1</td><td><select id="cfg-ch"><option value="pwm" selected>PWM Generation CH1</option><option value="off">Disable</option></select></td></tr>
+   <tr><td>TIM3_CH1 引脚</td><td><select id="cfg-pin"><option value="PA6" selected>PA6(AF2)</option><option value="PB4">PB4(AF2,同属 TIM3_CH1)</option></select></td></tr>
+  </table></details>
+  <details open><summary>Counter Settings</summary><table>
+   <tr><td>Prescaler (PSC)</td><td><input id="cfg-psc" type="number" value="89" min="0" max="65535"></td></tr>
+   <tr><td>Counter Mode</td><td><select id="cfg-cm"><option value="up" selected>Up</option><option value="down">Down</option><option value="center">Center Aligned 1</option></select></td></tr>
+   <tr><td>Counter Period (ARR)</td><td><input id="cfg-arr" type="number" value="999" min="1" max="65535"></td></tr>
+   <tr><td>auto-reload preload</td><td><select id="cfg-pre"><option value="1" selected>Enable</option><option value="0">Disable</option></select></td></tr>
+  </table></details>
+  <details open><summary>PWM Generation Channel 1</summary><table>
+   <tr><td>Mode</td><td><select id="cfg-pm"><option value="1" selected>PWM mode 1</option><option value="2">PWM mode 2</option></select></td></tr>
+   <tr><td>Pulse</td><td><input id="cfg-pulse" type="number" value="250" min="0" max="65535"></td></tr>
+   <tr><td>CH Polarity</td><td><select id="cfg-pol"><option value="high" selected>High</option><option value="low">Low</option></select></td></tr>
+  </table></details>
+  <details open><summary>main.c 用户代码</summary><table>
+   <tr><td>呼吸循环</td><td><select id="cfg-br"><option value="1" selected>启用</option><option value="0">关闭(固定 Pulse)</option></select></td></tr>
+   <tr><td>呼吸周期 (ms)</td><td><input id="cfg-bp" type="number" value="2000" min="200" max="20000" step="100"></td></tr>
+   <tr><td>亮度伽马校正</td><td><select id="cfg-gm"><option value="0" selected>否(线性)</option><option value="1">是(x^2.2)</option></select></td></tr>
+  </table></details>
+  </div>
+ </div>
+
+ <div class="wb-center">
+  <div class="pane">
+   <div class="ttl"><span>虚拟开发板</span><span class="sub">STM32F429 开发板(示意)</span></div>
+   <canvas id="board" class="cv" width="760" height="330"></canvas>
+  </div>
+  <div class="pane">
+   <div class="ttl"><span>数字示波器 · CH1</span><span class="sub">探头 <select id="probe" class="probe"><option>PA6</option><option>PB4</option></select></span></div>
+   <canvas id="scope" class="cv" width="760" height="360" style="background:#000"></canvas>
+   <div class="scopebar">
+    <span class="slbl">时基</span><button class="sbtn" id="t-dn">◀</button><span class="slbl" id="t-lbl" style="color:#fff;min-width:84px;text-align:center"></span><button class="sbtn" id="t-up">▶</button>
+    <span class="slbl">垂直</span><button class="sbtn" id="v-dn">◀</button><span class="slbl" id="v-lbl" style="color:#fff;min-width:64px;text-align:center"></span><button class="sbtn" id="v-up">▶</button>
+    <span style="flex:1"></span>
+    <button class="sbtn" id="b-auto">AUTO</button>
+    <button class="sbtn on" id="b-run">RUN</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="wb-right">
+  <div class="pane">
+   <div class="ttl"><span>Live Watch</span><span class="sub">运行时寄存器</span></div>
+   <table class="watch"><tr><th>表达式</th><th style="text-align:right">值</th></tr>
+    <tr><td>TIM3-&gt;PSC</td><td id="w-psc">—</td></tr>
+    <tr><td>TIM3-&gt;ARR</td><td id="w-arr">—</td></tr>
+    <tr><td>TIM3-&gt;CCR1</td><td id="w-ccr">—</td></tr>
+    <tr><td>f<sub>PWM</sub></td><td id="w-f">—</td></tr>
+    <tr><td>占空比</td><td id="w-d">—</td></tr>
+   </table>
+  </div>
+  <div class="pane">
+   <div class="ttl"><span>实验任务</span><span class="sub">载入参数后再点下载</span></div>
+   <div class="task"><b>任务1 默认参数</b>PSC=89、ARR=999(定时器时钟 90 MHz),观察 1 kHz 的 PWM 与呼吸效果。<br><button data-t="1">载入参数</button></div>
+   <div class="task"><b>任务2 频率过低</b>PSC=8999、ARR=9999(1 Hz),看 LED 为什么变成明显闪烁。<br><button data-t="2">载入参数</button></div>
+   <div class="task"><b>任务3 换用另一个复用引脚</b>CH1 改到 PB4(AF2),LED1 接在 PA6,为什么不亮?把探头换到 PB4 再看。<br><button data-t="3">载入参数</button></div>
+   <div class="task"><b>任务4 伽马校正</b>开启伽马校正,比较呼吸是否更均匀。<br><button data-t="4">载入参数</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="wb-bottom">
+ <div class="pane">
+  <div class="ttl"><span>Build Output</span><span class="sub">编译与下载日志</span></div>
+  <div class="log" id="log">等待编译下载……</div>
+ </div>
+ <div class="pane">
+  <div class="ttl"><span>Generated Code</span><span class="sub">tim.c / main.c</span></div>
+  <div class="code" id="code"></div>
+ </div>
+</div>
+<p class="fine">说明:本仿真基于寄存器公式进行行为模拟,用于理解配置与现象的关系;电平按 3.3 V、带少量噪声和边沿过渡绘制,不代表真实测量数据。PWM 频率低于约 60 Hz 时 LED 按实际亮灭闪烁,高于此频率时按平均亮度显示。具体以实际板卡、参考手册和实测为准。</p>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+/* ======== 纯计算 ======== */
+function pwmParams(c){
+ var clk=c.clk*1e6,psc=c.psc,arr=c.arr,ticks=c.cm==='center'?2*arr:(arr+1);
+ return {f:clk/((psc+1)*ticks),ticks:ticks}}
+function dutyOf(c,ccr){
+ var d;
+ if(c.cm==='center')d=Math.min(ccr,c.arr)/c.arr;
+ else if(c.cm==='down')d=Math.min(ccr+1,c.arr+1)/(c.arr+1);
+ else d=Math.min(ccr,c.arr+1)/(c.arr+1);
+ if(c.cm==='down'&&ccr<=0)d=1/(c.arr+1);
+ if(c.pm==='2')d=1-d;
+ if(c.pol==='low')d=1-d;
+ return Math.max(0,Math.min(1,d))}
+function breathCCR(c,tms){
+ if(c.br!=='1')return c.pulse;
+ var top=c.cm==='center'?c.arr:c.arr+1,ph=(tms%c.bp)/c.bp,x=ph<0.5?ph*2:2-ph*2;
+ if(c.gm==='1')x=Math.pow(x,2.2);
+ return Math.round(x*top)}
+function validate(c){
+ var e=[];
+ if(!(c.psc>=0&&c.psc<=65535))e.push('Prescaler 超出 16 位范围 0~65535');
+ if(!(c.arr>=1&&c.arr<=65535))e.push('Counter Period 超出范围 1~65535');
+ if(!(c.pulse>=0&&c.pulse<=65535))e.push('Pulse 超出 16 位范围');
+ if(!(c.bp>=200))e.push('呼吸周期过短');
+ return e}
+window.__pwmsim={pwmParams:pwmParams,dutyOf:dutyOf,breathCCR:breathCCR,validate:validate};
+
+/* ======== 状态 ======== */
+var fw=null,dirty=false,running=true,t0=performance.now();
+var TDIV=[1e-6,2e-6,5e-6,1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2,0.1,0.2,0.5],ti=8;
+var VDIV=[0.5,1,2],vi=1;
+function readCfg(){return {clk:+$('cfg-clk').value,ch:$('cfg-ch').value,pin:$('cfg-pin').value,psc:Math.floor(+$('cfg-psc').value),
+ cm:$('cfg-cm').value,arr:Math.floor(+$('cfg-arr').value),pre:$('cfg-pre').value,pm:$('cfg-pm').value,pulse:Math.floor(+$('cfg-pulse').value),
+ pol:$('cfg-pol').value,br:$('cfg-br').value,bp:+$('cfg-bp').value,gm:$('cfg-gm').value}}
+function fmtF(f){return f>=1e6?(f/1e6).toFixed(3)+' MHz':f>=1e3?(f/1e3).toFixed(3)+' kHz':f.toFixed(3)+' Hz'}
+function fmtT(t){return t>=1?t.toFixed(2)+' s':t>=1e-3?(t*1e3).toFixed(t>=0.01?1:3)+' ms':(t*1e6).toFixed(t>=1e-5?1:2)+' μs'}
+
+/* ======== 代码视图 ======== */
+function codeView(c){
+ var cm={up:'TIM_COUNTERMODE_UP',down:'TIM_COUNTERMODE_DOWN',center:'TIM_COUNTERMODE_CENTERALIGNED1'}[c.cm];
+ var s='<span class="c">/* tim.c —— 由配置生成 */</span>\n'+
+ 'htim3.Instance = TIM3;\nhtim3.Init.Prescaler = <span class="n">'+c.psc+'</span>;\nhtim3.Init.CounterMode = '+cm+';\nhtim3.Init.Period = <span class="n">'+c.arr+'</span>;\n'+
+ 'htim3.Init.AutoReloadPreload = '+(c.pre==='1'?'TIM_AUTORELOAD_PRELOAD_ENABLE':'TIM_AUTORELOAD_PRELOAD_DISABLE')+';\n'+
+ 'sConfigOC.OCMode = '+(c.pm==='1'?'TIM_OCMODE_PWM1':'TIM_OCMODE_PWM2')+';\nsConfigOC.Pulse = <span class="n">'+c.pulse+'</span>;\n'+
+ 'sConfigOC.OCPolarity = '+(c.pol==='high'?'TIM_OCPOLARITY_HIGH':'TIM_OCPOLARITY_LOW')+';\n'+
+ (c.ch==='pwm'?'HAL_TIM_PWM_ConfigChannel(&amp;htim3, &amp;sConfigOC, TIM_CHANNEL_1);\n':'<span class="c">/* Channel1 Disable:未配置通道 */</span>\n')+
+ (c.pin==='PB4'?'<span class="c">// GPIOB PIN_4:GPIO_MODE_AF_PP,Alternate = GPIO_AF2_TIM3(TIM3_CH1 → PB4)</span>\n':'<span class="c">// GPIOA PIN_6:GPIO_MODE_AF_PP,Alternate = GPIO_AF2_TIM3(TIM3_CH1 → PA6)</span>\n')+
+ '\n<span class="c">/* main.c USER CODE */</span>\n'+(c.ch==='pwm'?'HAL_TIM_PWM_Start(&amp;htim3, TIM_CHANNEL_1);\n':'')+
+ (c.br==='1'?'<span class="k">while</span> (1) {\n  <span class="c">// 三角波,周期 '+c.bp+' ms'+(c.gm==='1'?',伽马 2.2':'')+'</span>\n  uint32_t ccr = Breath_Calc(HAL_GetTick() % '+c.bp+');\n  __HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, ccr);\n  HAL_Delay(1);\n}':'<span class="k">while</span> (1) { }');
+ $('code').innerHTML=s}
+
+/* ======== 下载流程 ======== */
+var logEl=$('log');
+function L(t,cls){logEl.innerHTML+='\n'+(cls?'<span class="'+cls+'">'+t+'</span>':t);logEl.scrollTop=logEl.scrollHeight}
+function download(){
+ var c=readCfg(),errs=validate(c);logEl.innerHTML='Build target \'Breath_LED\'';
+ var steps=[['compiling main.c...'],['compiling tim.c...'],['compiling stm32f1xx_hal_tim.c...']];
+ var i=0;$('btn-dl').disabled=true;
+ (function next(){
+  if(i<steps.length){L(steps[i][0]);i++;return setTimeout(next,160)}
+  if(errs.length){errs.forEach(function(x){L('tim.c: error: '+x,'r')});L('"Breath_LED.axf" - '+errs.length+' Error(s), 0 Warning(s).','r');$('btn-dl').disabled=false;return}
+  if(c.ch==='pwm'&&c.pin==='PB4')L('提示:TIM3_CH1 已选择 PB4(AF2),LED1 所在的 PA6 不再输出 PWM','w');
+  if(c.ch==='off')L('提示:Channel1 未配置,HAL_TIM_PWM_Start 不会被生成','w');
+  L('linking...');L('Program Size: Code=4372 RO-data=300 RW-data=12 ZI-data=1636');
+  L('"Breath_LED.axf" - 0 Error(s), 0 Warning(s).','g');
+  setTimeout(function(){L('Load "Breath_LED\\\\Breath_LED.axf"');L('Erase Done.');
+   setTimeout(function(){L('Programming Done.');L('Verify OK.','g');L('Application running ...','g');
+    fw=c;t0=performance.now();dirty=false;badge();$('btn-dl').disabled=false;
+    var p=pwmParams(c);if(c.ch==='pwm'&&p.f<60)L('注意:PWM 频率 '+fmtF(p.f)+',低于人眼融合频率,LED 将明显闪烁','w')},420)},300)
+ })()}
+function badge(){var b=$('st-badge');if(!fw){b.textContent='未下载';b.className='badge'}else if(dirty){b.textContent='配置已修改,未下载';b.className='badge'}else{b.textContent='已下载运行';b.className='badge ok'}
+ $('run-st').textContent=fw?'运行中':'未上电(请先下载)'}
+
+/* ======== 信号模型 ======== */
+function pinWave(pin,tms){
+ if(!fw||fw.ch!=='pwm'||fw.pin!==pin)return null;
+ var p=pwmParams(fw),ccr=breathCCR(fw,tms);return {f:p.f,d:dutyOf(fw,ccr),ccr:ccr}}
+function levelAt(w,ts){if(!w)return 0;if(w.d<=0)return 0;if(w.d>=1)return 1;var ph=(ts*w.f)%1;if(ph<0)ph+=1;return ph<w.d?1:0}
+
+/* ======== 开发板绘制 ======== */
+var bc=$('board'),bx=bc.getContext('2d');
+function rr(x,y,w,h,r){bx.beginPath();bx.moveTo(x+r,y);bx.arcTo(x+w,y,x+w,y+h,r);bx.arcTo(x+w,y+h,x,y+h,r);bx.arcTo(x,y+h,x,y,r);bx.arcTo(x,y,x+w,y,r);bx.closePath()}
+var TOP=['B12','B13','B14','B15','A8','A9','A10','A11','A12','A15','B3','B4','B5','B6','B7','B8','B9','5V','G','3V3'];
+var BOT=['VB','C13','C14','C15','A0','A1','A2','A3','A4','A5','A6','A7','B0','B1','B10','B11','R','3V3','G','G'];
+function drawBoard(ledLv,tms){
+ var W=bc.width,H=bc.height;bx.clearRect(0,0,W,H);
+ var g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e7ebef');g.addColorStop(1,'#cfd6dd');bx.fillStyle=g;bx.fillRect(0,0,W,H);
+ var X=70,Y=55,BW=600,BH=210;
+ bx.fillStyle='rgba(0,0,0,.25)';rr(X+6,Y+8,BW,BH,10);bx.fill();
+ var pg=bx.createLinearGradient(0,Y,0,Y+BH);pg.addColorStop(0,'#1d5fa8');pg.addColorStop(1,'#123f74');bx.fillStyle=pg;rr(X,Y,BW,BH,10);bx.fill();
+ bx.strokeStyle='#0c2c52';bx.lineWidth=2;bx.stroke();
+ bx.strokeStyle='rgba(120,170,230,.35)';bx.lineWidth=1.2;
+ for(var k=0;k<7;k++){bx.beginPath();bx.moveTo(X+170+k*22,Y+40);bx.lineTo(X+170+k*22,Y+70);bx.lineTo(X+250+k*14,Y+95);bx.stroke()}
+ function header(row,labels,yy,ly){for(var i=0;i<20;i++){var px=X+52+i*26.5;
+   bx.fillStyle='#111';bx.fillRect(px-7,yy-7,14,14);var hg=bx.createLinearGradient(px-4,yy-4,px+4,yy+4);hg.addColorStop(0,'#fff3b0');hg.addColorStop(1,'#b8962e');bx.fillStyle=hg;bx.fillRect(px-3.5,yy-3.5,7,7);
+   var hl=(labels[i]==='A6'&&(probeSel()==='PA6'))||(labels[i]==='B4'&&(probeSel()==='PB4'));
+   bx.fillStyle=hl?'#ffd84a':'#e8f0ff';bx.font=(hl?'bold ':'')+'10px Arial';bx.textAlign='center';bx.fillText(labels[i],px,ly)}}
+ header(0,TOP,Y+18,Y+40);header(1,BOT,Y+BH-18,Y+BH-28);bx.textAlign='left';
+ bx.fillStyle='#9aa3ab';rr(X-22,Y+80,34,48,4);bx.fill();bx.fillStyle='#5c646b';rr(X-14,Y+92,18,24,2);bx.fill();
+ bx.fillStyle='#e8f0ff';bx.font='10px Arial';bx.fillText('USB',X+16,Y+108);
+ var cx=X+290,cy=Y+105,cs=78;
+ bx.fillStyle='#b9bec4';for(var s=0;s<12;s++){var o=-cs/2+6+s*(cs-12)/11;bx.fillRect(cx+o-1.5,cy-cs/2-7,3,7);bx.fillRect(cx+o-1.5,cy+cs/2,3,7);bx.fillRect(cx-cs/2-7,cy+o-1.5,7,3);bx.fillRect(cx+cs/2,cy+o-1.5,7,3)}
+ var cg=bx.createLinearGradient(cx-cs/2,cy-cs/2,cx+cs/2,cy+cs/2);cg.addColorStop(0,'#2b2b2b');cg.addColorStop(1,'#151515');bx.fillStyle=cg;bx.fillRect(cx-cs/2,cy-cs/2,cs,cs);
+ bx.fillStyle='#3a3a3a';bx.beginPath();bx.arc(cx-cs/2+9,cy-cs/2+9,3,0,6.283);bx.fill();
+ bx.fillStyle='#cfcfcf';bx.font='bold 11px Arial';bx.textAlign='center';bx.fillText('STM32',cx,cy-12);bx.font='10px Arial';bx.fillText('F429',cx,cy+3);bx.fillStyle='#9a9a9a';bx.fillText('ARM',cx,cy+18);bx.textAlign='left';
+ var xg=bx.createLinearGradient(0,Y+130,0,Y+150);xg.addColorStop(0,'#f4f6f8');xg.addColorStop(1,'#9aa2aa');bx.fillStyle=xg;rr(X+180,Y+128,46,20,9);bx.fill();bx.fillStyle='#444';bx.font='9px Arial';bx.fillText('8.000',X+190,Y+142);
+ bx.fillStyle='#ddd';rr(X+90,Y+70,30,30,3);bx.fill();bx.fillStyle='#222';bx.beginPath();bx.arc(X+105,Y+85,9,0,6.283);bx.fill();bx.fillStyle='#e8f0ff';bx.font='10px Arial';bx.fillText('RESET',X+87,Y+114);
+ bx.fillStyle='#e8f0ff';bx.font='bold 11px Arial';bx.fillText('STM32F429',X+400,Y+80);bx.font='10px Arial';bx.fillText('开发板(示意)',X+400,Y+96);
+ function smd(px,py,col){bx.fillStyle='#ddd';bx.fillRect(px-2,py,4,10);bx.fillRect(px+12,py,4,10);bx.fillStyle=col;bx.fillRect(px+2,py,10,10)}
+ var on=!!fw;smd(X+400,Y+120,on?'#3df06a':'#2b5a36');if(on){glow(X+407,Y+125,'61,240,106',0.6)}
+ bx.fillStyle='#e8f0ff';bx.font='10px Arial';bx.fillText('PWR',X+420,Y+129);
+ var lx=X+478,ly=Y+150;
+ bx.strokeStyle='#d6a64a';bx.lineWidth=2;bx.beginPath();bx.moveTo(X+52+10*26.5,Y+BH-18);bx.lineTo(X+52+10*26.5,ly+24);bx.lineTo(lx-30,ly+24);bx.lineTo(lx-30,ly+5);bx.lineTo(lx-18,ly+5);bx.stroke();
+ bx.fillStyle='#222';bx.fillRect(lx-40,ly-1,14,8);bx.fillStyle='#e8f0ff';bx.fillText('R1 1k',lx-48,ly-5);
+ var lc='rgb('+Math.round(90+165*ledLv)+','+Math.round(20+40*ledLv)+','+Math.round(20+30*ledLv)+')';
+ smd(lx-14,ly,lc);if(ledLv>0.01)glow(lx-7,ly+5,'255,60,40',ledLv);
+ bx.fillStyle='#ffd84a';bx.font='bold 10px Arial';bx.fillText('LED1 (PA6)',lx+8,ly+9);
+ var pin=probeSel(),pidx=pin==='PA6'?10:11,px=X+52+pidx*26.5,top=pin==='PA6'?false:true,py=top?Y+18:Y+BH-18;
+ if(pin==='PB4'){pidx=11;px=X+52+11*26.5;py=Y+18}
+ bx.strokeStyle='#e0b800';bx.lineWidth=3;bx.beginPath();bx.moveTo(px,py);
+ if(pin==='PB4'){bx.bezierCurveTo(px+30,py-50,px+120,10,W-10,12)}else{bx.bezierCurveTo(px+30,py+60,px+160,H-10,W-10,H-14)}bx.stroke();
+ bx.fillStyle='#555';bx.beginPath();bx.arc(px,py,6,0,6.283);bx.fill();bx.fillStyle='#e0b800';bx.fillRect(px-4,py-2,8,4);
+ bx.fillStyle='#222';bx.font='bold 11px Arial';bx.fillText('示波器 CH1 探头 → '+pin,pin==='PB4'?W-190:W-200,pin==='PB4'?28:H-22);
+ bx.fillStyle='#333';bx.font='11px Arial';bx.fillText('GND 夹 → G',12,H-12)}
+function glow(x,y,rgb,a){var r=10+30*a,gg=bx.createRadialGradient(x,y,1,x,y,r);gg.addColorStop(0,'rgba('+rgb+','+(0.85*a)+')');gg.addColorStop(1,'rgba('+rgb+',0)');bx.fillStyle=gg;bx.beginPath();bx.arc(x,y,r,0,6.283);bx.fill()}
+function probeSel(){return $('probe').value}
+
+/* ======== 示波器绘制 ======== */
+var sc=$('scope'),sx=sc.getContext('2d'),frozen=null;
+function drawScope(tms){
+ var W=sc.width,H=sc.height,top=26,bot=H-58,left=10,right=W-170,gw=right-left,gh=bot-top,dx=gw/10,dy=gh/8;
+ sx.fillStyle='#000';sx.fillRect(0,0,W,H);
+ sx.strokeStyle='rgba(90,90,90,.55)';sx.lineWidth=1;
+ for(var i=0;i<=10;i++){sx.beginPath();sx.moveTo(left+i*dx,top);sx.lineTo(left+i*dx,bot);sx.stroke()}
+ for(i=0;i<=8;i++){sx.beginPath();sx.moveTo(left,top+i*dy);sx.lineTo(right,top+i*dy);sx.stroke()}
+ sx.strokeStyle='rgba(140,140,140,.8)';for(i=0;i<=50;i++){var tx=left+i*dx/5;sx.beginPath();sx.moveTo(tx,top+4*dy-3);sx.lineTo(tx,top+4*dy+3);sx.stroke()}
+ for(i=0;i<=40;i++){var ty=top+i*dy/5;sx.beginPath();sx.moveTo(left+5*dx-3,ty);sx.lineTo(left+5*dx+3,ty);sx.stroke()}
+ var tdiv=TDIV[ti],vdiv=VDIV[vi],span=tdiv*10,w=frozen||pinWave(probeSel(),tms),zeroY=top+6*dy;
+ function vy(v){return zeroY-v/vdiv*dy}
+ sx.fillStyle='#ffd400';sx.font='bold 12px Arial';sx.fillText('1▶',0,zeroY+4);
+ var trigV=1.65;sx.fillStyle='#ff9f1a';sx.fillText('◀T',right+2,vy(trigV)+4);
+ sx.strokeStyle='#ffd400';sx.lineWidth=1.6;sx.shadowColor='#ffd400';sx.shadowBlur=4;sx.beginPath();
+ var trig=w&&w.d>0&&w.d<1;
+ if(w&&trig&&1/w.f<span/ (gw/2)){
+  var dutyY=vy(3.3),lowY=vy(0);sx.fillStyle='rgba(255,212,0,.35)';sx.fillRect(left,dutyY,gw,lowY-dutyY);
+  sx.moveTo(left,dutyY);sx.lineTo(right,dutyY);sx.moveTo(left,lowY);sx.lineTo(right,lowY);
+ }else{
+  var tStart=-span*0.1,prevV=null;
+  for(var px=0;px<=gw;px++){var t=tStart+px/gw*span,lv=levelAt(w,t),v=lv*3.3;
+   if(prevV!==null){var tau=Math.max(span/gw*0.6,1e-8);v=prevV+(v-prevV)*Math.min(1,(span/gw)/tau*0.9)}
+   var vn=v+(Math.random()-0.5)*0.05*vdiv;prevV=v;var Y=vy(vn);if(Y<top)Y=top;if(Y>bot)Y=bot;if(px)sx.lineTo(left+px,Y);else sx.moveTo(left+px,Y)}}
+ sx.stroke();sx.shadowBlur=0;
+ sx.fillStyle='#ffd400';sx.fillRect(left,4,120,18);sx.fillStyle='#000';sx.font='bold 12px Arial';sx.fillText('CH1  '+vdiv.toFixed(2)+' V/div',left+4,17);
+ sx.fillStyle='#fff';sx.fillText('H  '+fmtT(tdiv)+'/div',left+140,17);sx.fillStyle='#ff9f1a';sx.fillText('T ↑ '+trigV.toFixed(2)+' V',left+300,17);
+ sx.fillStyle=running?'#4cd964':'#ff3b30';sx.fillText(running?'RUN':'STOP',left+420,17);
+ sx.fillStyle=trig?'#9be09b':'#ff9f1a';sx.fillText(trig?"Trig'd":'Auto',left+480,17);
+ var mx=right+10,my=top;sx.fillStyle='#14181d';sx.fillRect(mx-4,top,W-mx-2,gh);sx.strokeStyle='#333';sx.strokeRect(mx-4,top,W-mx-2,gh);
+ var ms=[['Freq',trig?fmtF(w.f):'----'],['Period',trig?fmtT(1/w.f):'----'],['+Duty',trig?(w.d*100).toFixed(1)+' %':(w&&w.d>=1?'100 %':'----')],['+Width',trig?fmtT(w.d/w.f):'----'],['Vpp',trig?'3.30 V':'0.04 V'],['Vavg',w?(3.3*w.d).toFixed(2)+' V':'0.00 V']];
+ sx.font='11px Arial';ms.forEach(function(m,k){sx.fillStyle='#8fa3b8';sx.fillText(m[0],mx+4,my+20+k*38);sx.fillStyle='#ffd400';sx.font='bold 14px Consolas';sx.fillText(m[1],mx+4,my+38+k*38);sx.font='11px Arial'});
+ sx.fillStyle='#aaa';sx.font='11px Arial';
+ var note=!fw?'开发板未运行:请先点击"生成代码并下载"':!w?('探头所在引脚 '+probeSel()+' 没有 PWM 输出'):(trig&&1/w.f<span/(gw/2)?'时基过大,波形过密,请减小时基或按 AUTO':'');
+ sx.fillText(note,left,H-38);sx.fillText('采样示意:电平 0 V / 3.3 V,含少量噪声与边沿过渡',left,H-18);
+ $('t-lbl').textContent=fmtT(tdiv)+'/div';$('v-lbl').textContent=vdiv+' V/div'}
+
+/* ======== 主循环 ======== */
+function frame(){
+ var now=performance.now(),tms=now-t0,wa=pinWave('PA6',tms),led=0;
+ if(wa){var p=pwmParams(fw);led=p.f<60?levelAt(wa,tms/1000):wa.d}
+ drawBoard(Math.min(1,led*1.15),tms);
+ if(running)drawScope(tms);
+ if(fw){var wv=pinWave(fw.pin,tms),cc=breathCCR(fw,tms),pp=pwmParams(fw);
+  $('w-psc').textContent=fw.psc;$('w-arr').textContent=fw.arr;$('w-ccr').textContent=fw.ch==='pwm'?cc:'—';
+  $('w-f').textContent=fw.ch==='pwm'?fmtF(pp.f):'—';$('w-d').textContent=wv?(wv.d*100).toFixed(1)+' %':'—'}
+ requestAnimationFrame(frame)}
+
+/* ======== 交互 ======== */
+['cfg-clk','cfg-ch','cfg-pin','cfg-psc','cfg-cm','cfg-arr','cfg-pre','cfg-pm','cfg-pulse','cfg-pol','cfg-br','cfg-bp','cfg-gm'].forEach(function(id){
+ var el=$(id);function h(){dirty=!!fw;badge();codeView(readCfg())}el.addEventListener('input',h);el.addEventListener('change',h)});
+$('btn-dl').addEventListener('click',download);
+$('probe').addEventListener('change',function(){frozen=null});
+$('t-dn').addEventListener('click',function(){if(ti>0)ti--});$('t-up').addEventListener('click',function(){if(ti<TDIV.length-1)ti++});
+$('v-dn').addEventListener('click',function(){if(vi>0)vi--});$('v-up').addEventListener('click',function(){if(vi<VDIV.length-1)vi++});
+$('b-run').addEventListener('click',function(){running=!running;this.textContent=running?'RUN':'STOP';this.className='sbtn'+(running?' on':'');if(!running)frozen=pinWave(probeSel(),performance.now()-t0);else frozen=null});
+$('b-auto').addEventListener('click',function(){var w=pinWave(probeSel(),performance.now()-t0);vi=1;if(!w)return;var target=2.5/w.f/10,best=0;for(var i=0;i<TDIV.length;i++){if(TDIV[i]<=target)best=i}ti=best});
+codeView(readCfg());badge();requestAnimationFrame(frame);
+})();
+</script><script>
+(function(){
+ var D={'cfg-clk':'90','cfg-ch':'pwm','cfg-pin':'PA6','cfg-psc':'89','cfg-cm':'up','cfg-arr':'999','cfg-pre':'1','cfg-pm':'1','cfg-pulse':'250','cfg-pol':'high','cfg-br':'1','cfg-bp':'2000','cfg-gm':'0'};
+ var T={1:{},2:{'cfg-psc':'8999','cfg-arr':'9999'},3:{'cfg-pin':'PB4'},4:{'cfg-gm':'1'}};
+ var btns=document.querySelectorAll('.task button');
+ for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
+  var t=T[this.getAttribute('data-t')],k;
+  for(k in D){var el=document.getElementById(k),v=(k in t)?t[k]:D[k];if(el.value!==v){el.value=v;el.dispatchEvent(new Event('change'))}}
+  var p=document.getElementById('probe');if(p.value!=='PA6'){p.value='PA6';p.dispatchEvent(new Event('change'))}
+  var b=document.getElementById('btn-dl');b.style.boxShadow='0 0 0 3px #ffd84a';setTimeout(function(){b.style.boxShadow=''},1600);
+ })}
+})();
+</script></main><footer class="sitefoot"><div class="fwrap"><div class="fcol fabout"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><p>徐州工程学院 · 电气工程及其自动化专业<br>《嵌入式系统应用》课程(3019P1104)资源共享平台。英文手册只提供官方入口与中文导读,不转载原文。</p></div><div class="fcol"><h5>课程学习</h5><a href="course.html">课程概况</a><a href="ch01.html">第1章 起步</a><a href="ch05.html">第5章 GPIO</a><a href="ch08.html">第8章 定时器</a><a href="graph.html">知识图谱</a></div><div class="fcol"><h5>虚拟仿真</h5><a href="sim_hub.html">仿真总览</a><a href="sim_led.html">流水灯</a><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_uart.html">串口通信</a><a href="sim_clock.html">时钟树</a></div><div class="fcol"><h5>资源与共享</h5><a href="resources.html">中外资源</a><a href="experiments.html">上机实验</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制</a><a href="search.html">站内搜索</a></div></div><div class="fbar"><span>仅供课程教学与研究使用</span><span>STM32F429 · HAL 库 · STM32CubeF4</span></div></footer><script src="assistant.js"></script>
+<script src="site.js"></script></body></html>

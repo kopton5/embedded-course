@@ -1,0 +1,449 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仿真实验室 | 嵌入式系统应用·中外资源共享平台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body><header><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><nav><div class="mainnav"><div class="dd"><a class="nvt" href="index.html">首页</a></div><div class="dd"><span class="nvt" tabindex="0">课程学习 ▾</span><div class="menu wide"><div class="mh">概况</div><a href="course.html">课程概况</a><div class="mh">章节</div><a href="ch01.html">第1章 STM32 嵌入式系统逻辑</a><a href="ch02.html">第2章 ARM 架构</a><a href="ch03.html">第3章 STM32 微控制器与时钟树</a><a href="ch04.html">第4章 内部中断</a><a href="ch05.html">第5章 GPIO</a><a href="ch06.html">第6章 EXTI 外部中断</a><a href="ch07.html">第7章 串口通信</a><a href="ch08.html">第8章 定时器</a><a href="ch09.html">第9章 DMA</a><a href="ch10.html">第10章 I2C</a><a href="ch11.html">第11章 SPI</a><div class="mh">专题</div><a href="adc.html">ADC 与 DAC</a><a href="lcd.html">LCD 显示</a></div></div><div class="dd"><a class="nvt on" href="sim_hub.html">虚拟仿真 ▾</a><div class="menu wide"><a href="sim_hub.html">全部仿真总览</a><div class="mh">GPIO 与中断</div><a href="sim_led.html">流水灯(GPIO 输出)</a><a href="sim_gpioin.html">GPIO 输入电平</a><a href="sim_btn.html">按键、外部中断与消抖</a><a href="sim_nvic.html">中断优先级与抢占</a><div class="mh">定时与时钟</div><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_tim.html">定时器计数模式</a><a href="sim_clock.html">时钟树配置</a><div class="mh">通信与采样</div><a href="sim_uart.html">串口通信</a><a href="sim_dma.html">串口发送与 DMA</a><a href="sim_i2c.html">I2C 与 EEPROM</a><a href="sim_spi.html">SPI 读写 Flash</a><a href="sim_adc.html">ADC 采样与串扰</a><div class="mh">其他</div><a href="sim.html" class="on">原理演示(12 个小演示)</a></div></div><div class="dd"><span class="nvt" tabindex="0">实验与 AI ▾</span><div class="menu"><a href="experiments.html">上机实验(含拓展实验)</a><a href="ai.html">AI 辅助实验方法</a></div></div><div class="dd r"><span class="nvt" tabindex="0">资源与共享 ▾</span><div class="menu"><a href="hub.html">资源共享平台(直达)</a><a href="resources.html">中外资源对照</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制详解</a></div></div><div class="dd r"><span class="nvt" tabindex="0">课程建设 ▾</span><div class="menu"><a href="graph.html">知识图谱与能力图谱</a><a href="moral.html">课程思政</a><a href="ability.html">能力框架</a></div></div><div class="dd"><a class="nvt" href="search.html">搜索</a></div><div class="dd r"><span class="nvt" tabindex="0">关于本站 ▾</span><div class="menu"><a href="pending.html">待建设内容</a><a href="platform.html">平台说明与审核清单</a></div></div></div></nav></header><section class="phero"><div class="pin"><nav class="crumb"><a href="index.html">首页</a><i>/</i><span>虚拟仿真</span></nav><h1>仿真实验室</h1></div></section><div class="docwrap"><main class="doc"><p class="hint" style="background:#e8f4ff;border-left:4px solid #1F4E79;padding:8px 12px">已有 <a href="sim_hub.html"><b>虚拟仿真</b></a>(12 个):虚拟开发板、示波器/逻辑分析仪、仿 CubeMX 配置与下载流程。本页为原理演示,其中与虚拟仿真重复的内容请优先使用虚拟仿真。</p>
+<p>下面 12 个仿真可以拖动参数、实时看到结果,覆盖课程中最容易"算错、看不见"的内容:GPIO、PWM、串口波特率、时钟树、ADC、按键抖动、中断优先级、SPI 时序、I2C 时序、DMA 搬运、定时器计数模式和 GPIO 输入电平。</p>
+
+<p class="toc">
+<a href="#s1">1 流水灯</a><a href="#s2">2 PWM 与呼吸灯</a><a href="#s3">3 串口波特率与帧</a><a href="#s4">4 时钟树计算</a>
+<a href="#s5">5 ADC 采样与量化</a><a href="#s6">6 按键抖动</a><a href="#s7">7 中断优先级</a><a href="#s8">8 SPI 时序</a><a href="#s9">9 I2C 时序</a><a href="#s10">10 DMA 搬运</a><a href="#s11">11 定时器计数模式</a><a href="#s12">12 GPIO 输入电平</a></p>
+
+<section class="sim" id="s1"><h2>仿真1 流水灯(GPIO 输出)</h2>
+<p class="meta">对应实验1。观察不同"移位方式"下 LED 的点亮规律,以及对应的 8 位输出值。</p>
+<div class="ctl"><label>模式 <select id="led-mode"><option value="single">单向流水</option><option value="bounce">来回流水</option><option value="trail">双灯追逐</option><option value="blink">全部闪烁</option></select></label>
+<label>间隔 <input type="range" id="led-ms" min="50" max="1000" value="300" step="10"> <span id="led-ms-v">300</span> ms</label>
+<button class="b" id="led-btn">开始</button></div>
+<div id="leds"></div>
+<div class="out">当前输出值:<b id="led-hex">0x00</b>(写入 LED 所接端口的数据;若 LED 为低电平点亮,需要取反后再写)</div>
+<p class="obs">观察与思考:单向流水中输出值每次怎样变化?来回流水在两端为什么要改变方向?间隔越小,肉眼看到的是什么?</p></section>
+
+<section class="sim" id="s2"><h2>仿真2 PWM 与呼吸灯(定时器)</h2>
+<p class="meta">对应实验4。公式:PWM 频率 = 定时器时钟 /((PSC+1)×(ARR+1));占空比 = CCR /(ARR+1)(模式1、有效电平为高)。</p>
+<div class="ctl"><label>定时器时钟 <select id="pwm-clk"><option value="90" selected>90 MHz</option><option value="45">45 MHz</option><option value="180">180 MHz</option><option value="16">16 MHz</option></select></label>
+<label>PSC <input type="number" id="pwm-psc" value="89" min="0" max="65535"></label>
+<label>ARR <input type="number" id="pwm-arr" value="999" min="1" max="65535"></label>
+<label>PWM 模式 <select id="pwm-mode"><option value="1">模式1</option><option value="2">模式2</option></select></label></div>
+<div class="ctl"><label>CCR <input type="range" id="pwm-ccr" min="0" max="999" value="250" style="width:300px"> <b id="pwm-ccr-v">250</b></label>
+<button class="b" id="pwm-breath">开始呼吸</button> <span id="pwm-led" style="display:inline-block;width:34px;height:34px;border-radius:50%;background:#ff3b30;vertical-align:middle;margin-left:12px;opacity:.5"></span> <span class="meta">LED 亮度示意</span></div>
+<canvas id="pwm-cv" width="640" height="150"></canvas>
+<div class="out" id="pwm-out"></div>
+<p class="obs">观察与思考:CCR 变大时,占空比与亮度怎样变化?改变 PSC 或 ARR 时,波形的哪一项在变?把频率调到很低时,LED 会怎样?切换模式1、2 后,同一个 CCR 的波形有何不同?</p></section>
+
+<section class="sim" id="s3"><h2>仿真3 串口波特率与数据帧(USART)</h2>
+<p class="meta">对应实验3。公式:波特率 = fCK /(16 × USARTDIV);USARTDIV 的小数部分只能取 1/16 的整数倍,因此会有误差。</p>
+<div class="ctl"><label>外设时钟 fCK <select id="u-fck"><option value="90" selected>90 MHz(F429 USART1)</option><option value="45">45 MHz(F429 USART2/3)</option><option value="84">84 MHz(其他 F4 型号 USART1)</option><option value="42">42 MHz(其他 F4 型号 USART2)</option></select></label>
+<label>波特率 <select id="u-baud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option selected>115200</option><option>230400</option><option>460800</option><option>921600</option></select></label></div>
+<div class="out" id="u-out"></div>
+<div class="ctl"><label>发送字节(十六进制) <input type="text" id="u-byte" value="55" size="4"></label>
+<label>校验 <select id="u-par"><option value="none">无</option><option value="even">偶校验</option><option value="odd">奇校验</option></select></label></div>
+<canvas id="u-cv" width="640" height="140"></canvas>
+<div class="out" id="u-frame"></div>
+<p class="obs">观察与思考:fCK=45MHz、115200 时误差是多少?波特率提高到 921600 时误差如何变化?字节 0x55 的波形为什么呈"高低交替"?开启校验后帧多了什么?</p></section>
+
+<section class="sim" id="s4"><h2>仿真4 时钟树计算(F429)</h2>
+<p class="meta">对应第3章。公式:VCO 输入 = HSE ÷ M;VCO 输出 = VCO 输入 × N;SYSCLK = VCO 输出 ÷ P;各总线时钟 = HCLK ÷ 预分频。F429 限制:VCO 输入 1~2 MHz、VCO 输出 100~432 MHz、SYSCLK ≤ 180 MHz(需开过驱动)、APB1 ≤ 45 MHz、APB2 ≤ 90 MHz。以 RM0090 与 DS9405 为准。</p>
+<div class="ctl"><label>HSE <select id="c-hse"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>25</option></select> MHz</label>
+<label>/M <select id="c-m"><option>2</option><option>4</option><option>6</option><option selected>8</option><option>12</option><option>16</option><option>25</option></select></label>
+<label>×N <select id="c-n"><option>100</option><option>168</option><option>180</option><option>216</option><option>336</option><option selected>360</option><option>432</option></select></label>
+<label>/P <select id="c-pp"><option selected>2</option><option>4</option><option>6</option><option>8</option></select></label>
+<label>AHB 分频 <select id="c-ahb"><option selected>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+<label>APB1 分频 <select id="c-p1"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+<label>APB2 分频 <select id="c-p2"><option>1</option><option selected>2</option><option>4</option><option>8</option><option>16</option></select></label></div>
+<div class="out" id="c-out"></div>
+<p class="obs">观察与思考:HSE=8MHz 时,/M、×N、/P 怎样取值得到 180MHz?把 APB1 分频设为 1 会发生什么?APB1 分频不为 1 时,APB1 上的定时器时钟为什么是 APB1 时钟的 2 倍?下方给出了两个串口在 115200 下的误差,时钟变化后它们如何改变?</p></section>
+
+<section class="sim" id="s5"><h2>仿真5 ADC 采样与量化</h2>
+<p class="meta">对应 ADC 与 DAC 一章。公式:LSB = Vref / 2^N;采样频率低于信号频率的 2 倍会产生混叠。蓝线为模拟信号,橙色阶梯为 ADC 读数换算回电压后的结果。</p>
+<div class="ctl"><label>信号频率 <input type="range" id="a-f" min="1" max="60" value="5"> <b id="a-f-v">5</b> Hz</label>
+<label>采样频率 <input type="range" id="a-fs" min="5" max="200" value="40"> <b id="a-fs-v">40</b> Hz</label>
+<label>分辨率 <select id="a-bits"><option>3</option><option selected>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select> 位</label></div>
+<canvas id="a-cv" width="640" height="240"></canvas>
+<div class="out" id="a-out"></div>
+<p class="obs">观察与思考:分辨率从 4 位提高到 12 位,阶梯有什么变化?把采样频率降到信号频率的 2 倍以下,橙色阶梯还像原信号吗?出现的"假频率"是多少?</p></section>
+
+<section class="sim" id="s6"><h2>仿真6 按键抖动与消抖</h2>
+<p class="meta">对应实验2。上拉接法:按下时电平由高变低。随机生成一次按键抖动,统计不消抖与"触发后在 D 毫秒内忽略后续下降沿"两种方式各会触发几次。</p>
+<div class="ctl"><label>抖动持续 <input type="range" id="d-b" min="1" max="20" value="8"> <b id="d-b-v">8</b> ms</label>
+<label>消抖时间 D <input type="range" id="d-d" min="0" max="30" value="10"> <b id="d-d-v">10</b> ms</label>
+<button class="b" id="d-btn">再按一次(重新生成抖动)</button></div>
+<canvas id="d-cv" width="640" height="150"></canvas>
+<div class="out" id="d-out"></div>
+<p class="obs">观察与思考:不消抖时,一次按键为什么会触发多次中断?D 取多大才能保证只触发一次?D 过大会带来什么副作用?</p></section>
+
+<section class="sim" id="s7"><h2>仿真7 中断优先级与抢占</h2>
+<p class="meta">对应第4章。主程序运行到第 2 个时间单位时中断 A 到来(持续 8);中断 B 在所选时刻到来(持续 3)。数值越小优先级越高;只有抢占优先级更高的中断才能打断正在执行的中断。</p>
+<div class="ctl"><label>中断 A 抢占优先级 <input type="number" id="n-pa" min="0" max="15" value="2"></label>
+<label>中断 B 抢占优先级 <input type="number" id="n-pb" min="0" max="15" value="1"></label>
+<label>B 到来时刻 <input type="range" id="n-tb" min="3" max="13" value="5"> <b id="n-tb-v">5</b></label></div>
+<canvas id="n-cv" width="640" height="170"></canvas>
+<div class="out" id="n-out"></div>
+<p class="obs">观察与思考:B 的抢占优先级数值比 A 大或相等时,B 为什么要等待?B 在 A 结束后才到来时,两者还有关系吗?为什么中断服务函数要尽量短?</p></section>
+
+<section class="sim" id="s8"><h2>仿真8 SPI 时钟极性与相位</h2>
+<p class="meta">对应 SPI 一章。CPOL 决定空闲时时钟电平;CPHA 决定数据在第一个还是第二个时钟边沿采样。主从两端的模式必须一致。MSB 先发。</p>
+<div class="ctl"><label>CPOL <select id="spi-cpol"><option>0</option><option>1</option></select></label>
+<label>CPHA <select id="spi-cpha"><option>0</option><option>1</option></select></label>
+<label>发送字节(十六进制) <input type="text" id="spi-byte" value="A5" size="4"></label></div>
+<canvas id="spi-cv" width="640" height="200"></canvas>
+<div class="out" id="spi-out"></div>
+<p class="obs">观察与思考:CPHA=0 与 CPHA=1 时,数据位相对时钟边沿的位置有何不同?四种组合分别对应哪个 SPI 模式?主从模式不一致会怎样?</p></section>
+
+
+<section class="sim" id="s9"><h2>仿真9 I2C 时序(起始、地址、应答、停止)</h2>
+<p class="meta">对应第10章。SCL 为高电平时 SDA 保持不变表示数据有效;SCL 高时 SDA 下降沿是起始,上升沿是停止;每个字节后有 1 位应答(ACK = SDA 被拉低)。蓝色底纹为主机驱动,橙色底纹为从机驱动。</p>
+<div class="ctl"><label>7 位从机地址(十六进制) <input type="text" id="i2c-addr" value="68" size="4"></label>
+<label>方向 <select id="i2c-rw"><option value="0">写(主机发数据)</option><option value="1">读(从机发数据)</option></select></label>
+<label>数据字节(十六进制) <input type="text" id="i2c-data" value="3A" size="4"></label>
+<label>从机 <select id="i2c-ack"><option value="1">应答(ACK)</option><option value="0">无应答(NACK)</option></select></label></div>
+<canvas id="i2c-cv" width="640" height="190"></canvas>
+<div class="out" id="i2c-out"></div>
+<p class="obs">观察与思考:起始与停止信号与普通数据位在波形上有何不同?写与读时,谁在驱动第一个数据字节、谁在驱动最后的应答位?从机无应答时,总线上发生了什么?为什么 HAL 函数要求传入左移 1 位后的地址?</p></section>
+
+<section class="sim" id="s10"><h2>仿真10 DMA 搬运与 CPU 占用</h2>
+<p class="meta">对应第9章。比较"CPU 逐字搬运"和"DMA 搬运"两种方式下 CPU 被占用的时间。每字周期数是示意值,实际取决于总线仲裁、存储器类型和 DMA 配置,请勿当作实测结果。</p>
+<div class="ctl"><label>搬运数据量 <input type="number" id="dma-n" value="1000" min="1" max="100000"> 字</label>
+<label>系统时钟 <select id="dma-f"><option value="180" selected>180 MHz</option><option value="168">168 MHz</option></select></label>
+<label>CPU 每字周期 <input type="number" id="dma-cc" value="8" min="1" max="100"></label>
+<label>DMA 每字周期 <input type="number" id="dma-cd" value="2" min="1" max="100"></label>
+<label>DMA 设置开销 <input type="number" id="dma-su" value="200" min="0" max="5000"> 周期</label></div>
+<canvas id="dma-cv" width="640" height="150"></canvas>
+<div class="out" id="dma-out"></div>
+<p class="obs">观察与思考:数据量很小时,DMA 还划算吗(试把数据量改为 10)?DMA 搬运期间 CPU 可以做什么?如果 DMA 与 CPU 同时访问同一条总线,会发生什么?</p></section>
+
+<section class="sim" id="s11"><h2>仿真11 定时器计数模式与 PWM 输出</h2>
+<p class="meta">对应第8章。向上计数 0→ARR;向下计数 ARR→0;中心对齐先向上再向下,一个周期约含 2×ARR 个计数时钟。PWM 模式1:向上计数时 CNT&lt;CCR 为有效,向下计数时 CNT≤CCR 为有效。细节(如边界相差 1 个计数)请以所用型号参考手册为准。</p>
+<div class="ctl"><label>计数模式 <select id="tm-mode"><option value="up">向上计数</option><option value="down">向下计数</option><option value="center">中心对齐</option></select></label>
+<label>ARR <input type="number" id="tm-arr" value="10" min="4" max="20"></label>
+<label>CCR <input type="range" id="tm-ccr" min="0" max="10" value="4"> <b id="tm-ccr-v">4</b></label>
+<label>PWM 模式 <select id="tm-pm"><option value="1">模式1</option><option value="2">模式2</option></select></label></div>
+<canvas id="tm-cv" width="640" height="230"></canvas>
+<div class="out" id="tm-out"></div>
+<p class="obs">观察与思考:三种计数模式下一个周期各含多少个计数时钟?同一个 CCR,向上与向下计数的占空比为什么略有不同?中心对齐的输出脉冲为什么以计数器最低点为中心左右对称?</p></section>
+
+<section class="sim" id="s12"><h2>仿真12 GPIO 输入电平:上拉、下拉与浮空</h2>
+<p class="meta">对应第5章。按键接通时,引脚被强制接到按键另一端(地或 3.3V);按键断开时,引脚电平由内部上拉、下拉决定;浮空时电平不确定,容易受干扰。</p>
+<div class="ctl"><label>输入模式 <select id="gi-mode"><option value="up">上拉输入</option><option value="down">下拉输入</option><option value="float">浮空输入</option></select></label>
+<label>按键另一端接 <select id="gi-wire"><option value="gnd">地(GND)</option><option value="vdd">3.3V</option><option value="open">未连接</option></select></label>
+<label>按键状态 <select id="gi-press"><option value="0">松开</option><option value="1">按下</option></select></label>
+<button class="b" id="gi-btn">连续读取 10 次</button></div>
+<div class="out" id="gi-out"></div>
+<p class="obs">观察与思考:按键接地时应选哪种输入?选错后"按下"与"松开"为什么读数相同?浮空输入在按键松开时读到什么?为什么说浮空引脚容易误触发?</p></section>
+
+<script>
+function $(id){return document.getElementById(id)}
+function ctx(id){var c=$(id),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);return {c:c,x:x,w:c.width,h:c.height}}
+function bind(ids,fn){ids.forEach(function(i){var e=$(i);if(!e)return;e.addEventListener('input',fn);e.addEventListener('change',fn)});fn()}
+function fmtHz(f){if(f>=1e6)return (f/1e6).toFixed(3)+' MHz';if(f>=1e3)return (f/1e3).toFixed(3)+' kHz';return f.toFixed(2)+' Hz'}
+
+/* ---------- 纯计算函数(可单独检验) ---------- */
+function calcUsart(fck,baud){var div=fck/(16*baud),m=Math.floor(div),f=Math.round((div-m)*16);if(f>=16){m+=1;f=0}
+ var act=fck/(16*(m+f/16));return {div:div,mant:m,frac:f,brr:m*16+f,act:act,err:(act-baud)/baud*100}}
+function calcPwm(clk,psc,arr,ccr,mode){var f=clk/((psc+1)*(arr+1));var hi=Math.min(ccr,arr+1)/(arr+1);return {f:f,hi:hi,duty:mode==='1'?hi:1-hi}}
+function calcClock(hse,mul,ahb,p1,p2){var sys=hse*mul,h=sys/ahb,a1=h/p1,a2=h/p2;return {sys:sys,hclk:h,pclk1:a1,pclk2:a2,tim1:p1===1?a1:a1*2,tim2:p2===1?a2:a2*2}}
+function parityBit(byte,kind){var ones=0;for(var i=0;i<8;i++)ones+=(byte>>i)&1;return kind==='even'?ones%2:1-ones%2}
+function adcCode(v,vref,bits){var n=Math.pow(2,bits);return Math.min(n-1,Math.max(0,Math.floor(v/vref*n)))}
+function nvicSegs(pa,pb,tb){var tA=2,dA=8,dB=3,isr=[],pre=false;
+ if(tb>=tA+dA){isr.push({n:'A',s:tA,e:tA+dA});isr.push({n:'B',s:tb,e:tb+dB})}
+ else if(pb<pa){pre=true;isr.push({n:'A',s:tA,e:tb});isr.push({n:'B',s:tb,e:tb+dB});isr.push({n:'A',s:tb+dB,e:tA+dA+dB})}
+ else{isr.push({n:'A',s:tA,e:tA+dA});isr.push({n:'B',s:tA+dA,e:tA+dA+dB})}
+ var segs=[],cur=0;isr.forEach(function(g){if(g.s>cur)segs.push({n:'M',s:cur,e:g.s});segs.push(g);cur=g.e});
+ var T=Math.max(18,cur+2);segs.push({n:'M',s:cur,e:T});return {segs:segs,T:T,pre:pre,overlap:tb<tA+dA}}
+function makeBounce(B,rand){var k=1+Math.floor(rand()*4),n=2*k+1,t=[0];for(var i=1;i<n;i++)t.push(rand()*B);t.sort(function(a,b){return a-b});return t}
+function countTriggers(t,D){var last=-1e9,acc=[];for(var i=0;i<t.length;i+=2){if(t[i]-last>=D){acc.push(t[i]);last=t[i]}}return {c:acc.length,acc:acc}}
+
+/* ---------- 1 流水灯 ---------- */
+(function(){
+ var box=$('leds'),leds=[],pos=0,dir=1,timer=null;
+ for(var i=0;i<8;i++){var d=document.createElement('span');d.className='led';box.appendChild(d);leds.push(d)}
+ function show(m){for(var i=0;i<8;i++)leds[i].className='led'+(((m>>i)&1)?' on':'')}
+ function step(){var mode=$('led-mode').value,m=0;
+  if(mode==='single'){m=1<<pos;pos=(pos+1)%8}
+  else if(mode==='bounce'){m=1<<pos;if(pos+dir>7||pos+dir<0)dir=-dir;pos+=dir}
+  else if(mode==='trail'){m=(1<<pos)|(1<<((pos+7)%8));pos=(pos+1)%8}
+  else{m=(pos%2)?255:0;pos++}
+  show(m);$('led-hex').textContent='0x'+('0'+m.toString(16)).slice(-2).toUpperCase()}
+ function stop(){if(timer){clearInterval(timer);timer=null}$('led-btn').textContent='开始'}
+ function start(){if(timer)clearInterval(timer);timer=setInterval(step,+$('led-ms').value);$('led-btn').textContent='停止'}
+ $('led-btn').addEventListener('click',function(){if(timer)stop();else start()});
+ $('led-ms').addEventListener('input',function(){$('led-ms-v').textContent=this.value;if(timer)start()});
+ $('led-mode').addEventListener('change',function(){pos=0;dir=1});
+ show(0);
+})();
+
+/* ---------- 2 PWM ---------- */
+(function(){
+ var bt=null,dB=1;
+ function draw(){
+  var clk=+$('pwm-clk').value*1e6,psc=Math.max(0,Math.floor(+$('pwm-psc').value||0)),arr=Math.max(1,Math.floor(+$('pwm-arr').value||1));
+  var rg=$('pwm-ccr');rg.max=arr;var ccr=Math.max(0,Math.min(arr,Math.floor(+rg.value||0)));if(+rg.value>arr)rg.value=ccr;
+  $('pwm-ccr-v').textContent=ccr;var mode=$('pwm-mode').value;
+  var r=calcPwm(clk,psc,arr,ccr,mode);
+  var o=ctx('pwm-cv'),x=o.x,W=o.w,H=o.h,pad=24,n=3,pw=(W-2*pad)/n,yH=34,yL=H-34;
+  x.strokeStyle='#e8e8e8';x.lineWidth=1;for(var i=0;i<=n;i++){x.beginPath();x.moveTo(pad+i*pw,16);x.lineTo(pad+i*pw,H-16);x.stroke()}
+  var pts=[];
+  for(var k=0;k<n;k++){var x0=pad+k*pw,w1=r.duty*pw,w0=pw-w1;
+   if(mode==='1'){pts.push([x0,yH],[x0+w1,yH],[x0+w1,yL],[x0+pw,yL])}
+   else{pts.push([x0,yL],[x0+w0,yL],[x0+w0,yH],[x0+pw,yH])}}
+  x.strokeStyle='#1F4E79';x.lineWidth=2.5;x.beginPath();pts.forEach(function(p,i){if(i)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1])});x.stroke();
+  x.fillStyle='#667';x.font='12px sans-serif';x.fillText('高电平',2,yH+4);x.fillText('低电平',2,yL+4);x.fillText('周期 T',pad+pw/2-14,H-3);
+  $('pwm-led').style.opacity=(0.12+0.88*r.duty).toFixed(2);
+  var T=1/r.f,msg='PWM 频率:<b>'+fmtHz(r.f)+'</b>;周期:<b>'+(T*1000).toFixed(3)+' ms</b>;占空比:<b>'+(r.duty*100).toFixed(1)+'%</b>。计数范围 0~'+arr+',CCR='+ccr+'。';
+  if(r.f<50)msg+='<br><span class="bad">频率低于约 50 Hz,人眼会看到 LED 明显闪烁。</span>';
+  if(ccr>=arr)msg+='<br>CCR 不小于 ARR 时,模式1输出几乎持续为有效电平。';
+  $('pwm-out').innerHTML=msg}
+ bind(['pwm-clk','pwm-psc','pwm-arr','pwm-ccr','pwm-mode'],draw);
+ $('pwm-breath').addEventListener('click',function(){
+  if(bt){clearInterval(bt);bt=null;this.textContent='开始呼吸';return}
+  this.textContent='停止呼吸';
+  bt=setInterval(function(){var rg=$('pwm-ccr'),arr=Math.max(1,+$('pwm-arr').value||1),step=Math.max(1,Math.floor(arr/80)),v=(+rg.value)+dB*step;
+   if(v>=arr){v=arr;dB=-1}if(v<=0){v=0;dB=1}rg.value=v;draw()},25)});
+})();
+
+/* ---------- 3 USART ---------- */
+(function(){
+ function draw(){
+  var fck=+$('u-fck').value*1e6,baud=+$('u-baud').value,r=calcUsart(fck,baud);
+  var ok=Math.abs(r.err)<=2,cls=ok?'good':'bad';
+  $('u-out').innerHTML='USARTDIV = '+fck/1e6+'e6 /(16×'+baud+') = <b>'+r.div.toFixed(5)+'</b> → 整数部分 <b>'+r.mant+'</b>,小数部分 <b>'+r.frac+'/16</b>,寄存器 BRR = <b>0x'+r.brr.toString(16).toUpperCase()+'</b><br>实际波特率 <b>'+r.act.toFixed(1)+'</b>,误差 <span class="'+cls+'">'+r.err.toFixed(3)+'%</span>'+(ok?'(经验上 2% 以内较稳妥)':'(误差偏大,通信可能出错,建议更换时钟或波特率)');
+  var v=parseInt($('u-byte').value,16);if(isNaN(v))v=0;v&=255;var par=$('u-par').value;
+  var bits=[0],labels=['起始'];for(var i=0;i<8;i++){bits.push((v>>i)&1);labels.push('D'+i)}
+  if(par!=='none'){bits.push(parityBit(v,par));labels.push('校验')}
+  bits.push(1);labels.push('停止');
+  var o=ctx('u-cv'),x=o.x,W=o.w,H=o.h,pad=20,bw=(W-2*pad)/(bits.length+1),yH=40,yL=90;
+  x.strokeStyle='#e8e8e8';for(var j=0;j<=bits.length;j++){x.beginPath();x.moveTo(pad+bw*0.5+j*bw,28);x.lineTo(pad+bw*0.5+j*bw,H-26);x.stroke()}
+  x.strokeStyle='#1F4E79';x.lineWidth=2.5;x.beginPath();x.moveTo(pad,yH);x.lineTo(pad+bw*0.5,yH);
+  var cur=1;bits.forEach(function(b,k){var xs=pad+bw*0.5+k*bw,y=b?yH:yL;if(b!==cur){x.lineTo(xs,cur?yH:yL);x.lineTo(xs,y)}x.lineTo(xs+bw,y);cur=b});
+  x.lineTo(pad+bw*0.5+bits.length*bw,cur?yH:yL);x.lineTo(W-pad,yH);x.stroke();
+  x.fillStyle='#333';x.font='12px sans-serif';x.textAlign='center';
+  bits.forEach(function(b,k){var cx=pad+bw*0.5+k*bw+bw/2;x.fillText(String(b),cx,H-12);x.fillStyle='#667';x.fillText(labels[k],cx,22);x.fillStyle='#333'});
+  x.textAlign='left';
+  $('u-frame').innerHTML='发送 0x'+('0'+v.toString(16)).slice(-2).toUpperCase()+':先发起始位 0,再从低位 D0 到高位 D7 依次发送,'+(par==='none'?'无校验位,':'含'+(par==='even'?'偶':'奇')+'校验位 '+bits[9]+',')+'最后是停止位 1。一帧共 <b>'+bits.length+'</b> 位,每位时间 '+(1e6/baud).toFixed(2)+' μs。<br>注:STM32 带校验时,字长需设为 9 位(含校验位),请以所用型号手册为准。'}
+ bind(['u-fck','u-baud','u-byte','u-par'],draw);
+})();
+
+/* ---------- 4 时钟树 ---------- */
+(function(){
+ function draw(){
+  var hse=+$('c-hse').value,M=+$('c-m').value,N=+$('c-n').value,P=+$('c-pp').value,ahb=+$('c-ahb').value,p1=+$('c-p1').value,p2=+$('c-p2').value;
+  var vin=hse/M,vco=vin*N,sys=vco/P,hclk=sys/ahb,pclk1=hclk/p1,pclk2=hclk/p2,tim1=p1===1?pclk1:pclk1*2,tim2=p2===1?pclk2:pclk2*2;
+  function line(n,v,lim,lo){var bad=v>lim||(lo!==undefined&&v<lo);return '<tr><td>'+n+'</td><td><b>'+v.toFixed(3).replace(/\.?0+$/,'')+' MHz</b></td><td>'+(bad?'<span class="bad">超出 '+(lo!==undefined?lo+'~':'')+lim+' MHz 范围</span>':'<span class="good">正常</span>')+'</td></tr>'}
+  var u1=calcUsart(pclk2*1e6,115200),u2=calcUsart(pclk1*1e6,115200);
+  $('c-out').innerHTML='<table><tr><th>项目</th><th>频率</th><th>状态(F429)</th></tr>'+line('VCO 输入(HSE/M)',vin,2,1)+line('VCO 输出',vco,432,100)+line('SYSCLK',sys,180)+line('HCLK(AHB)',hclk,180)+line('PCLK1(APB1)',pclk1,45)+line('PCLK2(APB2)',pclk2,90)+
+  '<tr><td>APB1 定时器时钟</td><td><b>'+tim1.toFixed(3).replace(/\.?0+$/,'')+' MHz</b></td><td>分频不为 1 时为 APB1 的 2 倍</td></tr>'+
+  '<tr><td>APB2 定时器时钟</td><td><b>'+tim2.toFixed(3).replace(/\.?0+$/,'')+' MHz</b></td><td>同上</td></tr></table>'+
+  'USART1(挂 APB2)在 115200 下误差:<b>'+u1.err.toFixed(3)+'%</b>;USART2/3(挂 APB1)误差:<b>'+u2.err.toFixed(3)+'%</b>'}
+ bind(['c-hse','c-m','c-n','c-pp','c-ahb','c-p1','c-p2'],draw);
+})();
+
+/* ---------- 5 ADC ---------- */
+(function(){
+ function draw(){
+  var f=+$('a-f').value,fs=+$('a-fs').value,bits=+$('a-bits').value,vref=3.3;
+  $('a-f-v').textContent=f;$('a-fs-v').textContent=fs;
+  var o=ctx('a-cv'),x=o.x,W=o.w,H=o.h,pad=34,T=0.5,pw=W-pad-12,ph=H-2*24,levels=Math.pow(2,bits);
+  function X(t){return pad+t/T*pw}function Y(v){return 24+ph-(v/vref)*ph}
+  x.font='11px sans-serif';x.fillStyle='#667';
+  if(levels<=32){x.strokeStyle='#eee';for(var i=0;i<=levels;i++){var y=Y(i*vref/levels);x.beginPath();x.moveTo(pad,y);x.lineTo(W-12,y);x.stroke()}}
+  x.strokeStyle='#999';x.beginPath();x.moveTo(pad,24);x.lineTo(pad,H-24);x.lineTo(W-12,H-24);x.stroke();
+  x.fillText('3.3V',2,Y(vref)+4);x.fillText('0V',10,Y(0)+4);x.fillText('0.5 s',W-44,H-8);
+  x.strokeStyle='#1F4E79';x.lineWidth=2;x.beginPath();
+  for(var px=0;px<=pw;px+=2){var t=px/pw*T,v=vref/2*(1+Math.sin(2*Math.PI*f*t));if(px)x.lineTo(pad+px,Y(v));else x.moveTo(pad+px,Y(v))}
+  x.stroke();
+  var pts=[];for(var k=0;k/fs<=T;k++){var tt=k/fs,vv=vref/2*(1+Math.sin(2*Math.PI*f*tt)),c=adcCode(vv,vref,bits);pts.push({t:tt,v:vv,c:c,q:c*vref/levels})}
+  x.strokeStyle='#e67e22';x.lineWidth=2;x.beginPath();
+  pts.forEach(function(p,i){if(i===0)x.moveTo(X(p.t),Y(p.q));else{x.lineTo(X(p.t),Y(pts[i-1].q));x.lineTo(X(p.t),Y(p.q))}});
+  x.lineTo(X(T),Y(pts[pts.length-1].q));x.stroke();
+  x.fillStyle='#c0392b';pts.forEach(function(p){x.beginPath();x.arc(X(p.t),Y(p.v),3,0,6.2832);x.fill()});
+  var lsb=vref/levels*1000,msg='LSB = 3.3 / 2^'+bits+' = <b>'+lsb.toFixed(3)+' mV</b>;共 '+levels+' 个量化等级;奈奎斯特频率 = fs/2 = <b>'+(fs/2)+' Hz</b>;量化误差最大约 1 个 LSB(此处为向下取整)。';
+  if(fs<2*f){var fa=Math.abs(f-Math.round(f/fs)*fs);msg+='<br><span class="bad">采样频率低于信号频率的 2 倍:发生混叠,采样结果看起来像一个约 '+fa.toFixed(1)+' Hz 的"假信号"。</span>'}
+  else msg+='<br><span class="good">采样频率满足 fs ≥ 2f。</span>实际工程中通常取更高的倍数。';
+  $('a-out').innerHTML=msg}
+ bind(['a-f','a-fs','a-bits'],draw);
+})();
+
+/* ---------- 6 按键抖动 ---------- */
+(function(){
+ var edges=null;
+ function gen(){edges=makeBounce(+$('d-b').value,Math.random)}
+ function draw(){
+  var B=+$('d-b').value,D=+$('d-d').value;$('d-b-v').textContent=B;$('d-d-v').textContent=D;
+  if(!edges||edges[edges.length-1]>B+1e-9)gen();
+  var o=ctx('d-cv'),x=o.x,W=o.w,H=o.h,pad=30,yH=34,yL=100,span=45,pw=W-pad-12;
+  function X(t){return pad+(t+5)/span*pw}
+  var r=countTriggers(edges,D);
+  if(r.acc.length&&D>0){x.fillStyle='rgba(52,152,219,.12)';x.fillRect(X(r.acc[0]),20,D/span*pw,H-40)}
+  x.strokeStyle='#e8e8e8';for(var m=0;m<=40;m+=10){x.beginPath();x.moveTo(X(m),20);x.lineTo(X(m),H-22);x.stroke();x.fillStyle='#667';x.font='11px sans-serif';x.fillText(m+' ms',X(m)-12,H-8)}
+  x.strokeStyle='#1F4E79';x.lineWidth=2.5;x.beginPath();x.moveTo(X(-5),yH);var cur=1;
+  edges.forEach(function(t){x.lineTo(X(t),cur?yH:yL);cur=cur?0:1;x.lineTo(X(t),cur?yH:yL)});
+  x.lineTo(X(40),cur?yH:yL);x.stroke();
+  x.fillStyle='#c0392b';r.acc.forEach(function(t){x.beginPath();x.moveTo(X(t),yL+10);x.lineTo(X(t)-6,yL+24);x.lineTo(X(t)+6,yL+24);x.closePath();x.fill()});
+  x.fillStyle='#333';x.fillText('高(未按)',2,yH+4);x.fillText('低(按下)',2,yL+4);
+  var fall=Math.ceil(edges.length/2);
+  $('d-out').innerHTML='本次抖动产生 <b>'+fall+'</b> 个下降沿(共 '+edges.length+' 次电平跳变)。<br>不消抖:一次按键触发 <b class="bad">'+fall+'</b> 次中断。<br>触发后忽略 '+D+' ms:触发 <b class="'+(r.c===1?'good':'bad')+'">'+r.c+'</b> 次(红色三角为被接受的触发)。'+(r.c>1?'<br>D 小于最后一次抖动的时间,仍会重复触发。':'')}
+ $('d-btn').addEventListener('click',function(){gen();draw()});
+ bind(['d-b','d-d'],draw);
+})();
+
+/* ---------- 7 中断优先级 ---------- */
+(function(){
+ function draw(){
+  var pa=+$('n-pa').value,pb=+$('n-pb').value,tb=+$('n-tb').value;$('n-tb-v').textContent=tb;
+  var g=nvicSegs(pa,pb,tb),o=ctx('n-cv'),x=o.x,W=o.w,pad=70,pw=W-pad-12,rows={M:0,A:1,B:2},cols={M:'#9bb7d4',A:'#e67e22',B:'#27ae60'},names={M:'主程序',A:'中断 A',B:'中断 B'};
+  function X(t){return pad+t/g.T*pw}
+  x.font='12px sans-serif';
+  ['M','A','B'].forEach(function(k){var y=18+rows[k]*44;x.fillStyle='#333';x.fillText(names[k],6,y+20);x.strokeStyle='#eee';x.strokeRect(pad,y,pw,30)});
+  g.segs.forEach(function(s){var y=18+rows[s.n]*44;x.fillStyle=cols[s.n];x.fillRect(X(s.s),y,X(s.e)-X(s.s),30)});
+  x.fillStyle='#c0392b';[[2,'A 到来'],[tb,'B 到来']].forEach(function(a){x.beginPath();x.moveTo(X(a[0]),8);x.lineTo(X(a[0])-5,0);x.lineTo(X(a[0])+5,0);x.closePath();x.fill();x.fillText(a[1],X(a[0])-18,H(o)-4)});
+  function H(o){return o.h}
+  var msg;
+  if(!g.overlap)msg='B 到来时 A 已执行完,两者不重叠,B 立即执行。';
+  else if(g.pre)msg='<span class="good">B 的抢占优先级('+pb+')数值小于 A('+pa+'),优先级更高:B 抢占 A 立即执行,B 结束后 A 继续。</span>';
+  else msg='<span class="bad">B 的抢占优先级('+pb+')不高于 A('+pa+'):B 不能打断 A,只能挂起等待,A 执行完才轮到 B。</span>';
+  $('n-out').innerHTML=msg+'<br>注:抢占优先级相同时,子优先级只决定两者同时挂起时谁先响应,不能互相打断。'}
+ bind(['n-pa','n-pb','n-tb'],draw);
+})();
+
+/* ---------- 8 SPI ---------- */
+(function(){
+ function draw(){
+  var cpol=+$('spi-cpol').value,cpha=+$('spi-cpha').value,b=parseInt($('spi-byte').value,16);if(isNaN(b))b=0xA5;b&=255;
+  var o=ctx('spi-cv'),x=o.x,W=o.w,x0=70,cw=(W-x0-20)/8.6,end=x0+8*cw+cw*0.5;
+  x.font='12px sans-serif';x.fillStyle='#333';x.fillText('CS',8,36);x.fillText('SCK',8,92);x.fillText('MOSI',8,152);
+  x.strokeStyle='#1F4E79';x.lineWidth=2.5;x.beginPath();x.moveTo(x0-30,20);x.lineTo(x0-8,20);x.lineTo(x0-8,42);x.lineTo(end+8,42);x.lineTo(end+8,20);x.lineTo(end+30,20);x.stroke();
+  var yI=cpol?70:104,yA=cpol?104:70;x.beginPath();x.moveTo(x0-30,yI);x.lineTo(x0,yI);
+  for(var k=0;k<8;k++){var s=x0+k*cw,m=s+cw/2,e=s+cw;x.lineTo(m,yI);x.lineTo(m,yA);x.lineTo(e,yA);x.lineTo(e,yI)}
+  x.lineTo(end+30,yI);x.stroke();
+  for(var j=0;j<8;j++){var bit=(b>>(7-j))&1,xs=cpha?x0+j*cw+cw/2:x0+j*cw;
+   x.fillStyle=bit?'#d6eaf8':'#fdebd0';x.strokeStyle='#555';x.lineWidth=1.5;x.fillRect(xs,126,cw,34);x.strokeRect(xs,126,cw,34);
+   x.fillStyle='#222';x.textAlign='center';x.fillText(String(bit),xs+cw/2,148);x.fillStyle='#667';x.fillText('b'+(7-j),xs+cw/2,174);x.textAlign='left'}
+  x.strokeStyle='#c0392b';x.setLineDash([4,3]);x.lineWidth=1.5;
+  for(var q=0;q<8;q++){var sx=cpha?x0+q*cw+cw:x0+q*cw+cw/2;x.beginPath();x.moveTo(sx,58);x.lineTo(sx,162);x.stroke()}
+  x.setLineDash([]);x.fillStyle='#c0392b';x.fillText('红色虚线 = 采样时刻',x0,192);
+  var mode=cpol*2+cpha;
+  $('spi-out').innerHTML='<b>SPI 模式 '+mode+'</b>(CPOL='+cpol+',CPHA='+cpha+')。空闲时时钟为<b>'+(cpol?'高':'低')+'</b>电平;数据在<b>'+(cpha?'第二个(后沿)':'第一个(前沿)')+'</b>时钟边沿采样;数据位在'+(cpha?'前沿切换、后沿采样':'片选有效时就位、后沿切换')+'。发送 0x'+('0'+b.toString(16)).slice(-2).toUpperCase()+',MSB 先发。'}
+ bind(['spi-cpol','spi-cpha','spi-byte'],draw);
+})();
+</script>
+
+<script>
+/* ---------- 纯计算函数 ---------- */
+function i2cFrame(addr7,rw,data,slaveAck){
+ var c=[];c.push({l:'S',t:'start'});
+ for(var i=6;i>=0;i--)c.push({l:'A'+i,v:(addr7>>i)&1,w:'m'});
+ c.push({l:rw?'R':'W',v:rw,w:'m'});
+ c.push({l:slaveAck?'ACK':'NACK',v:slaveAck?0:1,w:'s'});
+ if(slaveAck){
+  var dw=rw?'s':'m';
+  for(i=7;i>=0;i--)c.push({l:'D'+i,v:(data>>i)&1,w:dw});
+  if(rw)c.push({l:'NACK',v:1,w:'m'});else c.push({l:'ACK',v:0,w:'s'});
+ }
+ c.push({l:'P',t:'stop'});return c}
+function calcDma(n,f,cc,cd,setup){var tc=n*cc/f,td=n*cd/f,ts=setup/f;return {tc:tc,td:td,ts:ts,free:tc>0?Math.max(0,1-ts/tc):0}}
+function fmtT(t){return t>=1e-3?(t*1e3).toFixed(3)+' ms':(t*1e6).toFixed(2)+' μs'}
+function timerSeq(mode,arr,ccr,pm,periods){
+ var base=[],i;
+ if(mode==='up'){for(i=0;i<=arr;i++)base.push([i,1])}
+ else if(mode==='down'){for(i=arr;i>=0;i--)base.push([i,0])}
+ else{for(i=0;i<arr;i++)base.push([i,1]);for(i=arr;i>=1;i--)base.push([i,0])}
+ var P=base.length,cnt=[],out=[];
+ for(var p=0;p<periods;p++)base.forEach(function(b){var a=b[1]?(b[0]<ccr):(b[0]<=ccr);if(pm==='2')a=!a;cnt.push(b[0]);out.push(a?1:0)});
+ var hi=0;for(i=0;i<P;i++)hi+=out[i];
+ return {cnt:cnt,out:out,P:P,hi:hi}}
+function inputLevel(mode,wiring,pressed,rand){
+ if(wiring==='gnd'&&pressed)return 0;
+ if(wiring==='vdd'&&pressed)return 1;
+ if(mode==='up')return 1;if(mode==='down')return 0;
+ return rand()>0.5?1:0}
+function stepPath(x,x0,xe,start,segs,yh,yl){x.beginPath();var prev=start;x.moveTo(x0,prev?yh:yl);
+ segs.forEach(function(s){x.lineTo(s[0],prev?yh:yl);prev=s[1];x.lineTo(s[0],prev?yh:yl)});x.lineTo(xe,prev?yh:yl);x.stroke()}
+function hex2(v){return ('0'+v.toString(16)).slice(-2).toUpperCase()}
+
+/* ---------- 9 I2C ---------- */
+(function(){
+ function draw(){
+  var a=parseInt($('i2c-addr').value,16);if(isNaN(a))a=0;a&=127;
+  var d=parseInt($('i2c-data').value,16);if(isNaN(d))d=0;d&=255;
+  var rw=+$('i2c-rw').value,ack=$('i2c-ack').value==='1';
+  var cells=i2cFrame(a,rw,d,ack),n=cells.length;
+  var o=ctx('i2c-cv'),x=o.x,W=o.w,pad=44,cw=(W-pad-10)/n,sH=40,sL=72,dH=112,dL=144;
+  cells.forEach(function(c,k){var cx=pad+k*cw;
+   if(c.w==='s'){x.fillStyle='rgba(230,126,34,.14)';x.fillRect(cx,22,cw,138)}
+   else if(c.w==='m'){x.fillStyle='rgba(31,78,121,.07)';x.fillRect(cx,22,cw,138)}});
+  var sclSegs=[],sdaSegs=[];
+  cells.forEach(function(c,k){var cx=pad+k*cw;
+   if(c.t==='start'){sdaSegs.push([cx+cw/2,0])}
+   else if(c.t==='stop'){sclSegs.push([cx,0]);sclSegs.push([cx+cw/2,1]);sdaSegs.push([cx+0.1*cw,0]);sdaSegs.push([cx+0.75*cw,1])}
+   else{sclSegs.push([cx,0]);sclSegs.push([cx+cw/2,1]);sdaSegs.push([cx+0.1*cw,c.v])}});
+  x.lineWidth=2.4;x.strokeStyle='#1F4E79';stepPath(x,pad-10,W-6,1,sclSegs,sH,sL);
+  x.strokeStyle='#c0392b';stepPath(x,pad-10,W-6,1,sdaSegs,dH,dL);
+  x.fillStyle='#333';x.font='12px sans-serif';x.fillText('SCL',6,sL-6);x.fillText('SDA',6,dL-6);
+  x.font='10px sans-serif';x.textAlign='center';
+  cells.forEach(function(c,k){var cx=pad+k*cw+cw/2;x.fillStyle='#333';x.fillText(c.l,cx,176);
+   if(c.v!==undefined){x.fillStyle='#667';x.fillText(String(c.v),cx,188)}});
+  x.textAlign='left';
+  var w8=(a<<1)|0,r8=(a<<1)|1,msg='7 位地址 <b>0x'+hex2(a)+'</b>(二进制 '+('0000000'+a.toString(2)).slice(-7)+');左移 1 位后的 8 位写地址 <b>0x'+hex2(w8)+'</b>,读地址 <b>0x'+hex2(r8)+'</b>(HAL 库函数需要传入左移后的 8 位地址)。<br>';
+  if(!ack)msg+='<span class="bad">从机无应答:第 9 个时钟周期 SDA 保持高电平,主机应发出停止信号结束本次通信。</span>常见原因:地址写错、接线错误、缺少上拉电阻、从机未上电。';
+  else if(rw)msg+='读操作:地址阶段由主机发出,数据字节(0x'+hex2(d)+')由<b>从机</b>驱动,读完最后一个字节后主机发<b>NACK</b>表示不再继续读。';
+  else msg+='写操作:地址与数据字节(0x'+hex2(d)+')均由<b>主机</b>驱动,每个字节后由<b>从机</b>回 ACK。';
+  $('i2c-out').innerHTML=msg}
+ bind(['i2c-addr','i2c-rw','i2c-data','i2c-ack'],draw);
+})();
+
+/* ---------- 10 DMA ---------- */
+(function(){
+ function draw(){
+  var n=Math.max(1,+$('dma-n').value||1),f=+$('dma-f').value*1e6,cc=Math.max(1,+$('dma-cc').value||1),cd=Math.max(1,+$('dma-cd').value||1),su=Math.max(0,+$('dma-su').value||0);
+  var r=calcDma(n,f,cc,cd,su),o=ctx('dma-cv'),x=o.x,W=o.w,pad=130,pw=W-pad-14,sc=Math.max(r.tc,r.td+r.ts);
+  function w(t){return Math.max(2,t/sc*pw)}
+  x.font='12px sans-serif';x.fillStyle='#333';x.fillText('方式A:CPU 逐字搬运',6,46);x.fillText('方式B:DMA 搬运',6,116);
+  x.fillStyle='#e74c3c';x.fillRect(pad,28,w(r.tc),30);
+  x.fillStyle='#e74c3c';x.fillRect(pad,98,w(r.ts),30);
+  x.fillStyle='#27ae60';x.fillRect(pad+w(r.ts),98,w(r.td),30);
+  x.fillStyle='#fff';x.fillText('CPU 忙于搬运',pad+6,48);
+  x.fillStyle='#fff';x.fillText('CPU 空闲(DMA 在搬运)',pad+w(r.ts)+6,118);
+  x.fillStyle='#667';x.font='11px sans-serif';x.fillText('红色 = CPU 被占用    绿色 = CPU 可做其他工作',pad,146);
+  $('dma-out').innerHTML='方式A:CPU 被占用约 <b>'+fmtT(r.tc)+'</b>。<br>方式B:CPU 仅在设置阶段被占用约 <b>'+fmtT(r.ts)+'</b>,DMA 搬运约 <b>'+fmtT(r.td)+'</b>,期间 CPU 可以执行其他任务。<br>CPU 被释放的比例约 <b class="'+(r.free>0.5?'good':'bad')+'">'+(r.free*100).toFixed(1)+'%</b>。'+(r.free<=0?'<br>数据量太小时,设置开销可能超过直接搬运的时间,DMA 不划算。':'')}
+ bind(['dma-n','dma-f','dma-cc','dma-cd','dma-su'],draw);
+})();
+
+/* ---------- 11 定时器计数模式 ---------- */
+(function(){
+ function draw(){
+  var mode=$('tm-mode').value,arr=Math.max(4,Math.min(20,Math.floor(+$('tm-arr').value||10))),pm=$('tm-pm').value;
+  var rg=$('tm-ccr');rg.max=arr;if(+rg.value>arr)rg.value=arr;var ccr=+rg.value;$('tm-ccr-v').textContent=ccr;
+  var r=timerSeq(mode,arr,ccr,pm,2),ticks=r.cnt.length;
+  var o=ctx('tm-cv'),x=o.x,W=o.w,pad=40,pw=W-pad-12,tw=pw/ticks,cT=20,cB=110,oH=150,oL=206;
+  x.strokeStyle='#eee';x.lineWidth=1;for(var k=0;k<=2;k++){var gx=pad+k*(ticks/2)*tw;x.beginPath();x.moveTo(gx,10);x.lineTo(gx,H2(o)-6);x.stroke()}
+  function H2(o){return o.h}
+  var yC=function(v){return cB-(v/arr)*(cB-cT)};
+  x.strokeStyle='#e67e22';x.lineWidth=2.2;x.beginPath();
+  r.cnt.forEach(function(v,i){var xs=pad+i*tw,xe=xs+tw;if(i===0)x.moveTo(xs,yC(v));else x.lineTo(xs,yC(v));x.lineTo(xe,yC(v))});x.stroke();
+  x.strokeStyle='#bbb';x.setLineDash([4,3]);x.beginPath();x.moveTo(pad,yC(ccr));x.lineTo(W-12,yC(ccr));x.stroke();x.setLineDash([]);
+  x.fillStyle='#667';x.font='11px sans-serif';x.fillText('CNT',4,cT+4);x.fillText('0',24,cB+4);x.fillText('ARR',4,cT+16);x.fillText('CCR',4,yC(ccr)+4);
+  var segs=[],prev=r.out[0];for(var i=1;i<ticks;i++){if(r.out[i]!==prev){segs.push([pad+i*tw,r.out[i]]);prev=r.out[i]}}
+  x.strokeStyle='#1F4E79';x.lineWidth=2.6;stepPath(x,pad,W-12,r.out[0],segs,oH,oL);
+  x.fillStyle='#667';x.fillText('输出',4,oH+22);
+  var name={up:'向上计数',down:'向下计数',center:'中心对齐'}[mode];
+  $('tm-out').innerHTML=name+':一个周期含 <b>'+r.P+'</b> 个计数时钟,输出有效 <b>'+r.hi+'</b> 个,占空比 <b>'+(r.hi/r.P*100).toFixed(1)+'%</b>。PWM 频率 = 定时器时钟 /((PSC+1)×'+r.P+')。'+(mode==='center'?'<br>中心对齐的周期约为 2×ARR 个计数时钟,是向上计数的约 2 倍,有效脉冲以计数器最低点(CNT=0)为中心左右对称。':'')}
+ bind(['tm-mode','tm-arr','tm-ccr','tm-pm'],draw);
+})();
+
+/* ---------- 12 GPIO 输入 ---------- */
+(function(){
+ function draw(){
+  var mode=$('gi-mode').value,wire=$('gi-wire').value,pr=+$('gi-press').value===1;
+  var lv=inputLevel(mode,wire,pr,Math.random);
+  var mname={up:'上拉输入',down:'下拉输入',float:'浮空输入'}[mode];
+  var det=function(p){return mode==='float'&&(wire==='open'||!p)?null:inputLevel(mode,wire,p,function(){return 0.7})};
+  var lr=det(false),lp=det(true),note;
+  if(wire==='open')note='<span class="bad">按键另一端未连接:按下与否都不会改变引脚电平,无法检测按键。</span>';
+  else if(mode==='float')note='<span class="bad">浮空输入:按键松开时引脚电平不确定,会随机读到 0 或 1,极易误触发。</span>';
+  else if(lr===lp)note='<span class="bad">按下与松开读数相同(都为 '+lr+'),检测不到按键。</span>接法与上拉/下拉不匹配。';
+  else note='<span class="good">松开读 '+lr+',按下读 '+lp+',可以正确检测按键。</span>';
+  $('gi-out').innerHTML='模式:<b>'+mname+'</b>;按键'+(pr?'按下':'松开')+';本次读取:<b>'+lv+'</b>。<br>'+note}
+ bind(['gi-mode','gi-wire','gi-press'],draw);
+ $('gi-btn').addEventListener('click',function(){
+  var mode=$('gi-mode').value,wire=$('gi-wire').value,pr=+$('gi-press').value===1,a=[];
+  for(var i=0;i<10;i++)a.push(inputLevel(mode,wire,pr,Math.random));
+  var o=$('gi-out');o.innerHTML=o.innerHTML.split('<br>')[0]+'<br>连续读取 10 次:<b>'+a.join(' ')+'</b>'+(mode==='float'&&(wire==='open'||!pr)?'(浮空时读数随机变化)':'')+'<br>'+o.innerHTML.split('<br>').slice(1).filter(function(t){return t.indexOf('连续读取')<0}).join('<br>')});
+})();
+</script>
+</main><aside class="toc" id="toc"></aside></div><footer class="sitefoot"><div class="fwrap"><div class="fcol fabout"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><p>徐州工程学院 · 电气工程及其自动化专业<br>《嵌入式系统应用》课程(3019P1104)资源共享平台。英文手册只提供官方入口与中文导读,不转载原文。</p></div><div class="fcol"><h5>课程学习</h5><a href="course.html">课程概况</a><a href="ch01.html">第1章 起步</a><a href="ch05.html">第5章 GPIO</a><a href="ch08.html">第8章 定时器</a><a href="graph.html">知识图谱</a></div><div class="fcol"><h5>虚拟仿真</h5><a href="sim_hub.html">仿真总览</a><a href="sim_led.html">流水灯</a><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_uart.html">串口通信</a><a href="sim_clock.html">时钟树</a></div><div class="fcol"><h5>资源与共享</h5><a href="resources.html">中外资源</a><a href="experiments.html">上机实验</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制</a><a href="search.html">站内搜索</a></div></div><div class="fbar"><span>仅供课程教学与研究使用</span><span>STM32F429 · HAL 库 · STM32CubeF4</span></div></footer><script src="assistant.js"></script>
+<script src="site.js"></script></body></html>

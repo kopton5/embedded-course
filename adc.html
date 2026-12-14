@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADC 与 DAC | 嵌入式系统应用·中外资源共享平台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body><header><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><nav><div class="mainnav"><div class="dd"><a class="nvt" href="index.html">首页</a></div><div class="dd"><span class="nvt on" tabindex="0">课程学习 ▾</span><div class="menu wide"><div class="mh">概况</div><a href="course.html">课程概况</a><div class="mh">章节</div><a href="ch01.html">第1章 STM32 嵌入式系统逻辑</a><a href="ch02.html">第2章 ARM 架构</a><a href="ch03.html">第3章 STM32 微控制器与时钟树</a><a href="ch04.html">第4章 内部中断</a><a href="ch05.html">第5章 GPIO</a><a href="ch06.html">第6章 EXTI 外部中断</a><a href="ch07.html">第7章 串口通信</a><a href="ch08.html">第8章 定时器</a><a href="ch09.html">第9章 DMA</a><a href="ch10.html">第10章 I2C</a><a href="ch11.html">第11章 SPI</a><div class="mh">专题</div><a href="adc.html" class="on">ADC 与 DAC</a><a href="lcd.html">LCD 显示</a></div></div><div class="dd"><a class="nvt" href="sim_hub.html">虚拟仿真 ▾</a><div class="menu wide"><a href="sim_hub.html">全部仿真总览</a><div class="mh">GPIO 与中断</div><a href="sim_led.html">流水灯(GPIO 输出)</a><a href="sim_gpioin.html">GPIO 输入电平</a><a href="sim_btn.html">按键、外部中断与消抖</a><a href="sim_nvic.html">中断优先级与抢占</a><div class="mh">定时与时钟</div><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_tim.html">定时器计数模式</a><a href="sim_clock.html">时钟树配置</a><div class="mh">通信与采样</div><a href="sim_uart.html">串口通信</a><a href="sim_dma.html">串口发送与 DMA</a><a href="sim_i2c.html">I2C 与 EEPROM</a><a href="sim_spi.html">SPI 读写 Flash</a><a href="sim_adc.html">ADC 采样与串扰</a><div class="mh">其他</div><a href="sim.html">原理演示(12 个小演示)</a></div></div><div class="dd"><span class="nvt" tabindex="0">实验与 AI ▾</span><div class="menu"><a href="experiments.html">上机实验(含拓展实验)</a><a href="ai.html">AI 辅助实验方法</a></div></div><div class="dd r"><span class="nvt" tabindex="0">资源与共享 ▾</span><div class="menu"><a href="hub.html">资源共享平台(直达)</a><a href="resources.html">中外资源对照</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制详解</a></div></div><div class="dd r"><span class="nvt" tabindex="0">课程建设 ▾</span><div class="menu"><a href="graph.html">知识图谱与能力图谱</a><a href="moral.html">课程思政</a><a href="ability.html">能力框架</a></div></div><div class="dd"><a class="nvt" href="search.html">搜索</a></div><div class="dd r"><span class="nvt" tabindex="0">关于本站 ▾</span><div class="menu"><a href="pending.html">待建设内容</a><a href="platform.html">平台说明与审核清单</a></div></div></div></nav></header><section class="phero"><div class="pin"><nav class="crumb"><a href="index.html">首页</a><i>/</i><span>课程学习</span></nav><h1>ADC 与 DAC</h1><p class="lead">模拟信号与数字信号的转换是嵌入式系统连接真实世界的桥梁。本章学习 ADC 把模拟电压变为数字量、DAC 把数字量变为模拟电压的基本原理,并认识采样、量化等关键概念。</p><div class="ptags"><span class="ptag">3 个知识点</span><a class="ptag" href="sim_adc.html">虚拟仿真 · ADC 采样</a></div></div></section><div class="docwrap"><main class="doc">
+<h2>知识点</h2>
+<details class="kp"><summary><b>采样、量化与分辨率</b></summary>
+<h4>核心讲解</h4>
+<ul>
+<li>采样:按一定时间间隔读取模拟信号的瞬时值。采样频率应至少为信号最高频率的两倍(奈奎斯特准则),否则会失真。</li>
+<li>量化:把连续电压映射为有限个离散数值。N 位分辨率的最小可分辨电压(LSB)为 Vref / 2^N。例如 3.3V 参考电压、12 位分辨率时,LSB 约为 0.8mV。</li></ul>
+<h4>常见错误与排查</h4>
+<ul><li>错误:信号频率很高却用很低的采样频率,读数"变慢"或失真。排查:检查采样频率是否满足奈奎斯特准则,必要时加低通滤波。</li></ul>
+<h4>英文资料导读</h4>
+<ul><li>数据手册中 ADC 特性部分:找出分辨率与转换时间的参数。</li></ul>
+<h4>小测验与解析</h4>
+<ol>
+<li>参考电压 3.3V、12 位 ADC 的 LSB 约为多少?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:3.3 / 4096 ≈ 0.8mV。</span></details></li>
+<li>采样频率低于信号频率两倍会发生什么?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:出现失真(混叠)。</span></details></li></ol>
+</details>
+<details class="kp"><summary><b>STM32 ADC 的工作方式</b></summary>
+<h4>核心讲解</h4>
+<ul>
+<li>STM32F429 内置逐次逼近型 ADC,分辨率为 12 位,可以单次转换或连续转换。</li>
+<li>多通道时可使用扫描模式;配合 DMA 可以自动把转换结果搬运到内存,减轻 CPU 负担。</li>
+<li>采样时间会影响读数精度,信号源阻抗大时要适当加长采样时间。</li></ul>
+<h4>常见错误与排查</h4>
+<ul><li>错误:读数总是跳动或偏大。排查:检查参考电压、采样时间设置和模拟地的连接。</li></ul>
+<h4>英文资料导读</h4>
+<ul><li>RM0090 ADC 章节:找出采样时间选择寄存器与转换序列的说明。</li></ul>
+<h4>小测验与解析</h4>
+<ol>
+<li>STM32F429 的 ADC 是多少位?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:12 位(以所用型号手册为准)。</span></details></li>
+<li>多通道连续采集、减轻 CPU 负担,应配合什么?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:DMA。</span></details></li></ol>
+</details>
+<details class="kp"><summary><b>DAC 与波形输出</b></summary>
+<h4>核心讲解</h4>
+<ul>
+<li>DAC 把数字量转换为电压输出。STM32F429 的 DAC 为 12 位,若型号提供则有两个输出通道。</li>
+<li>通过周期性地写入数值序列,可以输出锯齿波、三角波或近似正弦波。序列越密,波形越平滑。</li>
+<li>输出驱动能力有限,需要时可加运放做缓冲。</li></ul>
+<h4>常见错误与排查</h4>
+<ul><li>错误:输出波形失真或幅度不对。排查:检查输出引脚是否为模拟模式、是否开启 DAC 通道,以及负载是否过重。</li></ul>
+<h4>英文资料导读</h4>
+<ul><li>RM0090 DAC 章节:找出 DAC 输出缓冲与触发方式的说明。</li></ul>
+<h4>小测验与解析</h4>
+<ol>
+<li>要输出一个平滑的正弦波,关键在于什么?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:数值序列足够密,并以稳定的时间间隔写入 DAC。</span></details></li>
+<li>DAC 输出驱动能力弱时通常怎么办?<br><details class="ansbox"><summary>展开解析</summary><span class="ans">解析:加运放做电压跟随缓冲。</span></details></li></ol>
+</details>
+<h2>课堂讨论</h2>
+<p>如果要用 ADC 采集一个温度传感器的信号,从传感器到单片机之间需要考虑哪些环节?</p>
+<h2>资源</h2>
+<ul><li>RM0090 参考手册 ADC、DAC 章节(见中外资源对照页的 RM0090 条目)。</li></ul>
+<nav class="pnext"><a class="pv" href="ch11.html"><small>上一章</small>第11章 SPI</a><a class="nx" href="lcd.html"><small>下一章</small>专题 LCD 显示</a></nav></main><aside class="toc" id="toc"></aside></div><footer class="sitefoot"><div class="fwrap"><div class="fcol fabout"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="2" fill="#123A66" stroke="#FFB81C" stroke-width="1.6"/><rect x="11" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="11" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="11" width="5" height="2" fill="#8FB3DE"/><rect x="16" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="16" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="16" width="5" height="2" fill="#8FB3DE"/><rect x="21" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="21" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="21" width="5" height="2" fill="#8FB3DE"/><rect x="26" y="3" width="2" height="5" fill="#8FB3DE"/><rect x="26" y="32" width="2" height="5" fill="#8FB3DE"/><rect x="3" y="26" width="5" height="2" fill="#8FB3DE"/><rect x="32" y="26" width="5" height="2" fill="#8FB3DE"/><circle cx="14" cy="14" r="1.6" fill="#FFB81C"/></svg><span class="bt"><b>嵌入式系统应用</b><small>中外资源整合与共享平台</small></span></a><p>徐州工程学院 · 电气工程及其自动化专业<br>《嵌入式系统应用》课程(3019P1104)资源共享平台。英文手册只提供官方入口与中文导读,不转载原文。</p></div><div class="fcol"><h5>课程学习</h5><a href="course.html">课程概况</a><a href="ch01.html">第1章 起步</a><a href="ch05.html">第5章 GPIO</a><a href="ch08.html">第8章 定时器</a><a href="graph.html">知识图谱</a></div><div class="fcol"><h5>虚拟仿真</h5><a href="sim_hub.html">仿真总览</a><a href="sim_led.html">流水灯</a><a href="sim_pwm.html">PWM 呼吸灯</a><a href="sim_uart.html">串口通信</a><a href="sim_clock.html">时钟树</a></div><div class="fcol"><h5>资源与共享</h5><a href="resources.html">中外资源</a><a href="experiments.html">上机实验</a><a href="sharing.html">共享管理办法</a><a href="mechanism.html">共享机制</a><a href="search.html">站内搜索</a></div></div><div class="fbar"><span>仅供课程教学与研究使用</span><span>STM32F429 · HAL 库 · STM32CubeF4</span></div></footer><script src="assistant.js"></script>
+<script src="site.js"></script></body></html>
